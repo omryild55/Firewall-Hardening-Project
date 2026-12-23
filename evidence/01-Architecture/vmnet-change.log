@@ -1,0 +1,41 @@
+﻿=== VMnet Yapilandirma Gunlugu ===
+2026-11-26 18:13:55 | CALISTIRILIYOR: vnetlib.exe -- export C:\Windows\Temp\vmnet-backup-before.dat
+2026-11-26 18:13:56 | CIKIS KODU (bilgi): 1
+2026-11-26 18:13:56 | Yedek alindi: d:\Okul Projeleri\ag_final\Firewall-Hardening-Project\01-Architecture\vmnet-backup-before.dat
+2026-11-26 18:13:56 | Registry ve DHCP yedekleri alindi.
+2026-11-26 18:13:56 | CALISTIRILIYOR: vnetlib.exe -- stop dhcp
+2026-11-26 18:13:57 | CIKIS KODU (bilgi): 1
+2026-11-26 18:13:57 | CALISTIRILIYOR: vnetlib.exe -- remove dhcp vmnet2
+2026-11-26 18:13:58 | CIKIS KODU (bilgi): 1
+2026-11-26 18:13:58 | CALISTIRILIYOR: vnetlib.exe -- remove adapter vmnet2
+2026-11-26 18:13:59 | CIKIS KODU (bilgi): 12
+2026-11-26 18:13:59 | CALISTIRILIYOR: vnetlib.exe -- set vnet vmnet2 addr 192.168.10.0
+2026-11-26 18:14:00 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:00 | CALISTIRILIYOR: vnetlib.exe -- set vnet vmnet2 mask 255.255.255.0
+2026-11-26 18:14:01 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:01 | CALISTIRILIYOR: vnetlib.exe -- remove dhcp vmnet3
+2026-11-26 18:14:02 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:02 | CALISTIRILIYOR: vnetlib.exe -- remove adapter vmnet3
+2026-11-26 18:14:03 | CIKIS KODU (bilgi): 12
+2026-11-26 18:14:03 | CALISTIRILIYOR: vnetlib.exe -- set vnet vmnet3 addr 192.168.20.0
+2026-11-26 18:14:04 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:04 | CALISTIRILIYOR: vnetlib.exe -- set vnet vmnet3 mask 255.255.255.0
+2026-11-26 18:14:05 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:05 | CALISTIRILIYOR: vnetlib.exe -- remove dhcp vmnet4
+2026-11-26 18:14:06 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:06 | CALISTIRILIYOR: vnetlib.exe -- remove adapter vmnet4
+2026-11-26 18:14:07 | CIKIS KODU (bilgi): 12
+2026-11-26 18:14:07 | CALISTIRILIYOR: vnetlib.exe -- set vnet vmnet4 addr 192.168.30.0
+2026-11-26 18:14:08 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:08 | CALISTIRILIYOR: vnetlib.exe -- set vnet vmnet4 mask 255.255.255.0
+2026-11-26 18:14:09 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:09 | CALISTIRILIYOR: vnetlib.exe -- start dhcp
+2026-11-26 18:14:10 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:10 | CALISTIRILIYOR: vnetlib.exe -- export C:\Windows\Temp\vmnet-after.dat
+2026-11-26 18:14:11 | CIKIS KODU (bilgi): 1
+2026-11-26 18:14:11 | REG vmnet1 | Subnet=192.168.86.0 | Mask= | UseAdapter=1 | UseDHCP=1
+2026-11-26 18:14:11 | REG vmnet2 | Subnet=192.168.10.0 | Mask=255.255.255.0 | UseAdapter=0 | UseDHCP=0
+2026-11-26 18:14:11 | REG vmnet3 | Subnet=192.168.20.0 | Mask=255.255.255.0 | UseAdapter=0 | UseDHCP=0
+2026-11-26 18:14:11 | REG vmnet4 | Subnet=192.168.30.0 | Mask=255.255.255.0 | UseAdapter=0 | UseDHCP=0
+2026-11-26 18:14:11 | REG vmnet8 | Subnet=192.168.143.0 | Mask= | UseAdapter=1 | UseDHCP=1
+2026-11-26 18:14:11 | TAMAMLANDI: VMnet2, VMnet3, VMnet4 yapilandirildi; VMnet1 ve VMnet8 korundu.

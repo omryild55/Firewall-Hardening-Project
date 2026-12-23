@@ -1,0 +1,12 @@
+services:
+  firewall-workbench:
+    build: .
+    container_name: firewall-hardening-workbench
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/workspace/logs
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+    restart: unless-stopped

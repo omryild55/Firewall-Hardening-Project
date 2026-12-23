@@ -1,0 +1,10 @@
+# Nmap 7.991 scan initiated Fri Nov 27 15:16:35 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/post_lan/nmap/post-lan-dmz 192.168.20.10
+Nmap scan report for 192.168.20.10
+Host is up (0.00069s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT   STATE SERVICE VERSION
+53/tcp open  domain  ISC BIND
+80/tcp open  http    nginx
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 27 15:16:50 2026 -- 1 IP address (1 host up) scanned in 14.93 seconds

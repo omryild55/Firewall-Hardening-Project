@@ -1,0 +1,934 @@
+{
+  "metadata": {
+    "project": "Firewall Security Audit & CIS-Aligned Hardening",
+    "author": "Ömer Yıldırım",
+    "baseline_date": "2026-11-26",
+    "hardening_date": "2026-11-27",
+    "host_platform": {
+      "os": "Windows 11 Pro (10.0.26200)",
+      "cpu": "13th Gen Intel Core i7-13700H (14C/20T)",
+      "ram_gb": 31.75,
+      "hypervisor": "VMware Workstation 26.0.1 build-25688693"
+    },
+    "versions": {
+      "pfsense": "pfSense CE 2.9.2-RELEASE (amd64)",
+      "ubuntu_dmz": "Ubuntu 26.04.1 LTS (Kernel 7.0.0-30-generic)",
+      "kali_test": "Kali GNU/Linux Rolling 2026.2 (Kernel 6.19.14+kali-amd64)",
+      "linuxmint_mgmt": "Linux Mint (isolated LAN management client)",
+      "nmap": "7.991",
+      "hping3": "3.0.0-alpha-2",
+      "iperf3": "3.20 / 3.22",
+      "lynis": "3.1.6",
+      "tcpdump": "4.99.6",
+      "nginx": "1.28.3",
+      "bind9": "9.20.24",
+      "openssh": "10.2p1"
+    },
+    "ethical_rules": [
+      "All scanning, packet generation, and security tests ran strictly inside isolated host-only virtual networks (VMnet2, VMnet3, VMnet4) with DHCP and host adapters disabled.",
+      "No malware was executed; only standard audit tools (nmap, hping3, iperf3, tcpdump, Lynis) and low-rate controlled SYN traffic (20 pkt/s, 200 packets) were used.",
+      "All software versions and test dates are documented; credentials, bcrypt hashes, and TLS private keys are masked."
+    ]
+  },
+  "zones": [
+    {
+      "id": "WAN",
+      "name": "External Update Network (NAT)",
+      "vmnet": "VMnet8",
+      "type": "NAT",
+      "subnet": "192.168.143.0/24",
+      "firewall_ip": "DHCP (192.168.143.x)",
+      "gateway": "192.168.143.2",
+      "dhcp_enabled": true,
+      "host_adapter_enabled": true,
+      "purpose": "Controlled package/OS updates only; zero scanning or attack traffic."
+    },
+    {
+      "id": "OPT1",
+      "name": "Simulated WAN (External Attack Zone)",
+      "vmnet": "VMnet4",
+      "type": "Host-only (Isolated)",
+      "subnet": "192.168.30.0/24",
+      "firewall_ip": "192.168.30.1",
+      "gateway": "192.168.30.1",
+      "dhcp_enabled": false,
+      "host_adapter_enabled": false,
+      "purpose": "Isolated external reconnaissance, management isolation, and controlled SYN rate-limit testing."
+    },
+    {
+      "id": "LAN",
+      "name": "Internal Management & Client Network",
+      "vmnet": "VMnet2",
+      "type": "Host-only (Isolated)",
+      "subnet": "192.168.10.0/24",
+      "firewall_ip": "192.168.10.1",
+      "gateway": "192.168.10.1",
+      "dhcp_enabled": false,
+      "host_adapter_enabled": false,
+      "purpose": "Authorized management plane (192.168.10.10) and internal unauthorized-client / iperf3 testing (192.168.10.100)."
+    },
+    {
+      "id": "OPT2",
+      "name": "DMZ Server Network",
+      "vmnet": "VMnet3",
+      "type": "Host-only (Isolated)",
+      "subnet": "192.168.20.0/24",
+      "firewall_ip": "192.168.20.1",
+      "gateway": "192.168.20.1",
+      "dhcp_enabled": false,
+      "host_adapter_enabled": false,
+      "purpose": "Public-facing DMZ target server (Ubuntu-DMZ 192.168.20.10) isolated from LAN."
+    }
+  ],
+  "hosts": [
+    {
+      "id": "pfSense-CE",
+      "role": "Perimeter Firewall & Router",
+      "os": "pfSense CE 2.9.2-RELEASE (amd64)",
+      "vcpu": 2,
+      "ram_gb": 2,
+      "ips": {
+        "WAN": "192.168.143.x",
+        "OPT1": "192.168.30.1",
+        "LAN": "192.168.10.1",
+        "OPT2": "192.168.20.1"
+      }
+    },
+    {
+      "id": "Ubuntu-DMZ",
+      "role": "Target DMZ Application Server",
+      "os": "Ubuntu Server 26.04.1 LTS",
+      "vcpu": 2,
+      "ram_gb": 2,
+      "zone": "OPT2",
+      "ip": "192.168.20.10",
+      "services": {
+        "22/tcp": {
+          "name": "ssh",
+          "baseline_banner": "OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0) [PasswordAuth=yes]",
+          "hardened_banner": "OpenSSH 10.2p1 [Ed25519 Key-Only, PermitRootLogin=no, AllowUsers=omer, Fail2ban active]"
+        },
+        "53/tcp": {
+          "name": "domain",
+          "baseline_banner": "ISC BIND 9.20.24-1ubuntu0.5 (Ubuntu Linux)",
+          "hardened_banner": "ISC BIND (version hidden; recursion disabled)"
+        },
+        "53/udp": {
+          "name": "domain",
+          "baseline_banner": "ISC BIND 9.20.24-1ubuntu0.5",
+          "hardened_banner": "ISC BIND (version hidden; recursion disabled)"
+        },
+        "80/tcp": {
+          "name": "http",
+          "baseline_banner": "HTTP/1.1 200 OK | Server: nginx/1.28.3 (Ubuntu)",
+          "hardened_banner": "HTTP/1.1 200 OK | Server: nginx"
+        },
+        "5201/tcp": {
+          "name": "iperf3",
+          "baseline_banner": "iperf3 3.20 TCP server",
+          "hardened_banner": "iperf3 3.20 TCP server (LAN only via UFW)"
+        },
+        "5201/udp": {
+          "name": "iperf3",
+          "baseline_banner": "iperf3 3.20 UDP server",
+          "hardened_banner": "iperf3 3.20 UDP server (LAN only via UFW)"
+        }
+      }
+    },
+    {
+      "id": "Kali-Test",
+      "role": "Attacker / Audit VM",
+      "os": "Kali GNU/Linux Rolling 2026.2",
+      "vcpu": 2,
+      "ram_gb": 4,
+      "ips": {
+        "OPT1": "192.168.30.100",
+        "LAN": "192.168.10.100"
+      }
+    },
+    {
+      "id": "LinuxMint-Mgmt",
+      "role": "Authorized Management & Legitimate Client",
+      "os": "Linux Mint",
+      "vcpu": 2,
+      "ram_gb": 2,
+      "zone": "LAN",
+      "ip": "192.168.10.10"
+    }
+  ],
+  "firewall_policies": {
+    "baseline": {
+      "admin_access": {
+        "protocol": "HTTPS (443)",
+        "http_redirect_80": true,
+        "anti_lockout": true,
+        "ssh_enabled": false,
+        "sshguard": {
+          "enabled": true,
+          "threshold": 30,
+          "blocktime_sec": 120,
+          "pass_list": []
+        }
+      },
+      "unbound_interfaces": [
+        "LAN",
+        "OPT1",
+        "OPT2",
+        "Localhost"
+      ],
+      "rules": {
+        "OPT1": [
+          {
+            "id": "OPT1-BASE-1",
+            "action": "PASS",
+            "proto": "any",
+            "src": "any",
+            "dst": "any",
+            "port": "any",
+            "log": false,
+            "descr": "Temporary open OPT1 rule for baseline measurement"
+          }
+        ],
+        "OPT2": [
+          {
+            "id": "OPT2-BASE-1",
+            "action": "PASS",
+            "proto": "any",
+            "src": "192.168.20.0/24",
+            "dst": "any",
+            "port": "any",
+            "log": false,
+            "descr": "Temporary open OPT2 rule for baseline measurement"
+          }
+        ],
+        "LAN": [
+          {
+            "id": "LAN-BASE-1",
+            "action": "PASS",
+            "proto": "any",
+            "src": "192.168.10.0/24",
+            "dst": "any",
+            "port": "any",
+            "log": false,
+            "descr": "Default allow LAN to any rule"
+          }
+        ]
+      }
+    },
+    "hardened": {
+      "admin_access": {
+        "protocol": "HTTPS (443)",
+        "http_redirect_80": false,
+        "anti_lockout": false,
+        "ssh_enabled": false,
+        "sshguard": {
+          "enabled": true,
+          "threshold": 30,
+          "blocktime_sec": 120,
+          "detection_time_sec": 1800,
+          "pass_list": [
+            "192.168.10.10"
+          ]
+        }
+      },
+      "unbound_interfaces": [
+        "LAN",
+        "Localhost"
+      ],
+      "rules": {
+        "OPT1": [
+          {
+            "id": "OPT1-HARD-1",
+            "action": "PASS",
+            "proto": "tcp",
+            "src": "192.168.30.0/24",
+            "dst": "192.168.20.10",
+            "port": 80,
+            "log": true,
+            "max_src_states": 20,
+            "max_src_conn_rate": 15,
+            "max_src_conn_rate_sec": 10,
+            "descr": "Allow SimWAN HTTP to DMZ (with stateful rate-limit)"
+          },
+          {
+            "id": "OPT1-HARD-2",
+            "action": "BLOCK",
+            "proto": "any",
+            "src": "any",
+            "dst": "any",
+            "port": "any",
+            "log": true,
+            "descr": "Dis Engel — Block and log all other SimWAN traffic"
+          }
+        ],
+        "OPT2": [
+          {
+            "id": "OPT2-HARD-1",
+            "action": "BLOCK",
+            "proto": "any",
+            "src": "192.168.20.0/24",
+            "dst": "192.168.10.0/24",
+            "port": "any",
+            "log": true,
+            "descr": "Block DMZ to LAN (K5 lateral movement prevention)"
+          },
+          {
+            "id": "OPT2-HARD-2",
+            "action": "BLOCK",
+            "proto": "any",
+            "src": "192.168.20.0/24",
+            "dst": "THIS_FIREWALL",
+            "port": "any",
+            "log": true,
+            "descr": "Block DMZ to Firewall management plane"
+          },
+          {
+            "id": "OPT2-HARD-3",
+            "action": "PASS",
+            "proto": "tcp",
+            "src": "192.168.20.0/24",
+            "dst": "any",
+            "port": 443,
+            "log": true,
+            "descr": "Allow DMZ HTTPS outbound updates"
+          },
+          {
+            "id": "OPT2-HARD-4",
+            "action": "PASS",
+            "proto": "tcp/udp",
+            "src": "192.168.20.0/24",
+            "dst": "any",
+            "port": 53,
+            "log": true,
+            "descr": "Allow DMZ DNS outbound"
+          },
+          {
+            "id": "OPT2-HARD-5",
+            "action": "PASS",
+            "proto": "udp",
+            "src": "192.168.20.0/24",
+            "dst": "any",
+            "port": 123,
+            "log": true,
+            "descr": "Allow DMZ NTP time sync"
+          },
+          {
+            "id": "OPT2-HARD-6",
+            "action": "BLOCK",
+            "proto": "any",
+            "src": "any",
+            "dst": "any",
+            "port": "any",
+            "log": true,
+            "descr": "Block All Other DMZ"
+          }
+        ],
+        "LAN": [
+          {
+            "id": "LAN-HARD-1",
+            "action": "PASS",
+            "proto": "tcp",
+            "src": "192.168.10.10",
+            "dst": "192.168.10.1",
+            "port": 443,
+            "log": true,
+            "descr": "Allow Mgmt WebGUI only from 192.168.10.10"
+          },
+          {
+            "id": "LAN-HARD-2",
+            "action": "BLOCK",
+            "proto": "any",
+            "src": "192.168.10.0/24",
+            "dst": "THIS_FIREWALL",
+            "port": "any",
+            "log": true,
+            "descr": "Block unauthorized LAN access to Firewall"
+          },
+          {
+            "id": "LAN-HARD-3",
+            "action": "PASS",
+            "proto": "tcp",
+            "src": "192.168.10.10",
+            "dst": "192.168.20.10",
+            "port": 22,
+            "log": true,
+            "descr": "Allow Mgmt SSH (key-only) to DMZ"
+          },
+          {
+            "id": "LAN-HARD-4",
+            "action": "PASS",
+            "proto": "tcp",
+            "src": "192.168.10.0/24",
+            "dst": "192.168.20.10",
+            "port": 80,
+            "log": false,
+            "descr": "Allow LAN HTTP to DMZ"
+          },
+          {
+            "id": "LAN-HARD-5",
+            "action": "PASS",
+            "proto": "tcp/udp",
+            "src": "192.168.10.0/24",
+            "dst": "192.168.20.10",
+            "port": 53,
+            "log": false,
+            "descr": "Allow LAN DNS to DMZ"
+          },
+          {
+            "id": "LAN-HARD-6",
+            "action": "PASS",
+            "proto": "icmp",
+            "src": "192.168.10.0/24",
+            "dst": "192.168.20.10",
+            "port": "any",
+            "log": false,
+            "descr": "Allow LAN ICMP diagnostics to DMZ"
+          },
+          {
+            "id": "LAN-HARD-7",
+            "action": "PASS",
+            "proto": "tcp/udp",
+            "src": "192.168.10.0/24",
+            "dst": "192.168.20.10",
+            "port": 5201,
+            "log": false,
+            "descr": "Allow LAN iperf3 benchmark to DMZ"
+          },
+          {
+            "id": "LAN-HARD-8",
+            "action": "BLOCK",
+            "proto": "any",
+            "src": "any",
+            "dst": "any",
+            "port": "any",
+            "log": true,
+            "descr": "Block and log all other LAN traffic"
+          }
+        ]
+      }
+    }
+  },
+  "host_policies": {
+    "Ubuntu-DMZ": {
+      "baseline": {
+        "ufw_active": false,
+        "fail2ban_active": false,
+        "ssh_password_auth": true,
+        "ssh_root_login": "prohibit-password",
+        "nginx_server_tokens": true,
+        "bind_version_exposed": true,
+        "lynis_index": 56,
+        "lynis_tests": 269,
+        "lynis_warnings": 2,
+        "lynis_suggestions": 49,
+        "upgradable_packages": 183
+      },
+      "hardened": {
+        "ufw_active": true,
+        "ufw_default_incoming": "DENY",
+        "ufw_rules": [
+          {
+            "action": "ALLOW",
+            "proto": "tcp",
+            "src": "any",
+            "port": 80,
+            "comment": "DMZ HTTP"
+          },
+          {
+            "action": "ALLOW",
+            "proto": "tcp/udp",
+            "src": "192.168.10.0/24",
+            "port": 53,
+            "comment": "LAN DNS"
+          },
+          {
+            "action": "ALLOW",
+            "proto": "tcp",
+            "src": "192.168.10.10",
+            "port": 22,
+            "comment": "Mgmt SSH"
+          },
+          {
+            "action": "ALLOW",
+            "proto": "tcp/udp",
+            "src": "192.168.10.0/24",
+            "port": 5201,
+            "comment": "iperf3 LAN"
+          },
+          {
+            "action": "ALLOW",
+            "proto": "icmp",
+            "src": "192.168.10.0/24",
+            "port": "any",
+            "comment": "ICMP diagnostics"
+          }
+        ],
+        "fail2ban_active": true,
+        "fail2ban_jail": "sshd (maxretry=3, bantime=600s, ignoreip=192.168.10.10)",
+        "ssh_password_auth": false,
+        "ssh_key_type": "Ed25519",
+        "ssh_root_login": "no",
+        "ssh_allow_users": [
+          "omer"
+        ],
+        "nginx_server_tokens": false,
+        "bind_version_exposed": false,
+        "sysctl_hardened": true,
+        "modprobe_blacklist": [
+          "dccp",
+          "sctp",
+          "rds",
+          "tipc"
+        ],
+        "lynis_index": 71,
+        "lynis_tests": 274,
+        "lynis_warnings": 1,
+        "lynis_suggestions": 28,
+        "held_packages": [
+          "open-vm-tools"
+        ]
+      }
+    }
+  },
+  "risk_controls": [
+    {
+      "id": "PFS-01",
+      "target": "pfSense CE",
+      "category": "Identity & Access",
+      "title": "Default admin password replaced with strong unique password",
+      "pre_p": 4,
+      "pre_i": 5,
+      "post_p": 1,
+      "post_i": 4,
+      "evidence": "Admin password changed; sanitized config XML archived"
+    },
+    {
+      "id": "PFS-02",
+      "target": "pfSense CE",
+      "category": "Management Plane",
+      "title": "WebGUI forced to HTTPS-only; HTTP 80 redirect disabled",
+      "pre_p": 3,
+      "pre_i": 4,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "post-legit-traffic.txt: HTTP 80 timed out, HTTPS 443 HTTP/2 200"
+    },
+    {
+      "id": "PFS-03",
+      "target": "pfSense CE",
+      "category": "Mgmt Isolation",
+      "title": "WebGUI restricted strictly to 192.168.10.10; Anti-Lockout disabled",
+      "pre_p": 5,
+      "pre_i": 5,
+      "post_p": 1,
+      "post_i": 4,
+      "evidence": "post-simwan-mgmt.pcap & post-lan-mgmt.pcap: 100% DROP/timeout"
+    },
+    {
+      "id": "PFS-04",
+      "target": "pfSense CE",
+      "category": "SSH Policy",
+      "title": "pfSense SSH service kept disabled to minimize attack surface",
+      "pre_p": 1,
+      "pre_i": 4,
+      "post_p": 1,
+      "post_i": 4,
+      "evidence": "Port 22 timed out across all zones"
+    },
+    {
+      "id": "PFS-05",
+      "target": "pfSense CE",
+      "category": "LAN Filtering",
+      "title": "Default allow LAN to any removed; least-privilege LAN rules",
+      "pre_p": 4,
+      "pre_i": 4,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "post-lan-fw.nmap: 0/1000 open; post-lan-dmz.nmap: 22 filtered"
+    },
+    {
+      "id": "PFS-06",
+      "target": "pfSense CE",
+      "category": "DMZ Isolation",
+      "title": "OPT2 blocks DMZ->LAN and DMZ->This Firewall with logging",
+      "pre_p": 4,
+      "pre_i": 5,
+      "post_p": 1,
+      "post_i": 4,
+      "evidence": "ubuntu-post-env.txt: DMZ->LAN 100% loss, FW:443 timed out"
+    },
+    {
+      "id": "PFS-07",
+      "target": "pfSense CE",
+      "category": "SimWAN Filtering",
+      "title": "OPT1 permits only DMZ HTTP/80 + logged Block Any",
+      "pre_p": 5,
+      "pre_i": 5,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "post-simwan-fw.nmap: 0/1000 open; post-simwan-dmz.nmap: 1/1000 (80)"
+    },
+    {
+      "id": "PFS-08",
+      "target": "pfSense CE",
+      "category": "Anti-Spoofing",
+      "title": "WAN RFC1918/Bogon verified; strict OPT1/OPT2 default deny",
+      "pre_p": 3,
+      "pre_i": 4,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "Isolated VMnet + subnet-scoped rules"
+    },
+    {
+      "id": "PFS-09",
+      "target": "pfSense CE",
+      "category": "Rate-Limit & BF",
+      "title": "sshguard Pass list + OPT1 max-src-states 20 / conn-rate 15/10s + fail2ban",
+      "pre_p": 3,
+      "pre_i": 4,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "post-simwan-hping3.txt: 9/200 SA (96% blocked); post-bruteforce.txt: 10/10 DROP"
+    },
+    {
+      "id": "PFS-10",
+      "target": "pfSense CE",
+      "category": "Logging & NTP",
+      "title": "Per-rule packet logging enabled and NTP sync verified",
+      "pre_p": 3,
+      "pre_i": 3,
+      "post_p": 1,
+      "post_i": 2,
+      "evidence": "rules-opt1.png & rules-opt2.jpg logging icons verified"
+    },
+    {
+      "id": "PFS-11",
+      "target": "pfSense CE",
+      "category": "Service Minimization",
+      "title": "Unbound DNS Resolver bound strictly to LAN + Localhost",
+      "pre_p": 4,
+      "pre_i": 3,
+      "post_p": 1,
+      "post_i": 2,
+      "evidence": "53/tcp closed on OPT1 and unauthorized LAN scans"
+    },
+    {
+      "id": "UBU-01",
+      "target": "Ubuntu Server",
+      "category": "Lynis Audit",
+      "title": "OS baseline hardening verified with Lynis 3.1.6",
+      "pre_p": 4,
+      "pre_i": 4,
+      "post_p": 2,
+      "post_i": 3,
+      "evidence": "Lynis Index 56 -> 71 (+15), warnings 2 -> 1, suggestions 49 -> 28"
+    },
+    {
+      "id": "UBU-02",
+      "target": "Ubuntu Server",
+      "category": "SSH Hardening",
+      "title": "Ed25519 key-only SSH, PermitRootLogin no, AllowUsers omer, fail2ban",
+      "pre_p": 4,
+      "pre_i": 5,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "post-legit-traffic.txt: KEY_SSH_OK; post-bruteforce.txt: 10/10 timeout"
+    },
+    {
+      "id": "UBU-03",
+      "target": "Ubuntu Server",
+      "category": "Host Firewall",
+      "title": "UFW active with default deny incoming and least-privilege rules",
+      "pre_p": 4,
+      "pre_i": 4,
+      "post_p": 1,
+      "post_i": 3,
+      "evidence": "ubuntu-post-env.txt: UFW active; 22/tcp restricted to 192.168.10.10"
+    },
+    {
+      "id": "UBU-04",
+      "target": "Ubuntu Server",
+      "category": "Banner Hiding",
+      "title": "nginx server_tokens off and BIND9 version none + recursion no",
+      "pre_p": 4,
+      "pre_i": 3,
+      "post_p": 1,
+      "post_i": 2,
+      "evidence": "Server: nginx (no version); Lynis NAME-4210 resolved"
+    },
+    {
+      "id": "UBU-05",
+      "target": "Ubuntu Server",
+      "category": "Patches & Kernel",
+      "title": "183 packages updated; sysctl, modprobe blacklist, UMASK 027",
+      "pre_p": 4,
+      "pre_i": 4,
+      "post_p": 2,
+      "post_i": 2,
+      "evidence": "ubuntu-hardening-applied.log (open-vm-tools held for automation safety)"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1-A",
+      "name": "External Port & Service Audit (SimWAN -> FW & DMZ)",
+      "src_ip": "192.168.30.100",
+      "probes": [
+        {
+          "dst_ip": "192.168.30.1",
+          "proto": "tcp",
+          "port": 53
+        },
+        {
+          "dst_ip": "192.168.30.1",
+          "proto": "tcp",
+          "port": 80
+        },
+        {
+          "dst_ip": "192.168.30.1",
+          "proto": "tcp",
+          "port": 443
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 22
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 53
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 80
+        }
+      ],
+      "command": "nmap -sS -sV -Pn -T4 192.168.30.1 192.168.20.10",
+      "baseline_real": "FW: 3 open (53, 80, 443; 17.60s) | DMZ: 3 open (22 OpenSSH 10.2p1, 53 BIND 9.20.24, 80 nginx 1.28.3; 6.79s)",
+      "hardened_real": "FW: 0 open (1000/1000 filtered; 25.81s) | DMZ: 1 open (80/tcp http nginx — version hidden; 999 filtered; 16.22s)",
+      "evidence": [
+        "evidence/02-Baseline/nmap/baseline-simwan-fw.nmap",
+        "evidence/04-Post-Hardening/nmap/post-simwan-fw.nmap",
+        "evidence/04-Post-Hardening/nmap/post-simwan-dmz.nmap"
+      ]
+    },
+    {
+      "id": "S1-B",
+      "name": "Internal Unauthorized Port Audit (LAN 10.100 -> FW & DMZ)",
+      "src_ip": "192.168.10.100",
+      "probes": [
+        {
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 53
+        },
+        {
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 80
+        },
+        {
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 443
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 22
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 53
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 80
+        }
+      ],
+      "command": "nmap -sS -sV -Pn -T4 192.168.10.1 192.168.20.10",
+      "baseline_real": "FW: 2 open (53, 80; 443 sshguard filtered; 11.66s) | DMZ: 3 open (22, 53, 80; 6.77s)",
+      "hardened_real": "FW: 0 open (1000/1000 filtered; 25.95s) | DMZ: 2 open (53 ISC BIND, 80 nginx — version hidden; 22 filtered; 14.93s)",
+      "evidence": [
+        "evidence/02-Baseline/nmap/baseline-lan-fw.nmap",
+        "evidence/04-Post-Hardening/nmap/post-lan-fw.nmap",
+        "evidence/04-Post-Hardening/nmap/post-lan-dmz.nmap"
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Management Plane Isolation (SimWAN & Unauthorized LAN -> 443/80/22)",
+      "src_ip": "192.168.30.100",
+      "probes": [
+        {
+          "dst_ip": "192.168.30.1",
+          "proto": "tcp",
+          "port": 443
+        },
+        {
+          "dst_ip": "192.168.30.1",
+          "proto": "tcp",
+          "port": 80
+        },
+        {
+          "dst_ip": "192.168.30.1",
+          "proto": "tcp",
+          "port": 22
+        }
+      ],
+      "command": "curl -vkI --connect-timeout 5 https://192.168.30.1 && curl -vI http://192.168.30.1 && nc -zv -w 5 192.168.30.1 22",
+      "baseline_real": "SimWAN 443: HTTP/2 200 (EXPOSED!), 80: 301 Redirect, 22: Timeout | LAN 80: 301, 22: Timeout",
+      "hardened_real": "SimWAN 443/80/22: 100% Timed out (15 pkts, 1374 B pcap) | Unauthorized LAN 443/80/22: 100% Timed out (1374 B pcap)",
+      "evidence": [
+        "evidence/02-Baseline/pcaps/baseline-simwan-mgmt.pcap",
+        "evidence/04-Post-Hardening/pcaps/post-simwan-mgmt.pcap",
+        "evidence/04-Post-Hardening/pcaps/post-lan-mgmt.pcap"
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Brute-Force & Login Protection (10x WebGUI & DMZ SSH)",
+      "src_ip": "192.168.10.100",
+      "probes": [
+        {
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 443
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 22
+        }
+      ],
+      "command": "10x curl POST https://192.168.10.1 & 10x ssh invaliduser@192.168.20.10",
+      "baseline_real": "WebGUI: sshguard blocked after 3 failed logins | DMZ SSH: 7 Permission denied, 8-10 reset (no fail2ban)",
+      "hardened_real": "WebGUI (192.168.10.100): 10/10 000TIMEOUT_DROP | DMZ SSH: 10/10 Connection timed out (UFW + Key-Only + fail2ban)",
+      "evidence": [
+        "evidence/02-Baseline/logs/baseline-bruteforce.txt",
+        "evidence/04-Post-Hardening/logs/post-bruteforce.txt"
+      ]
+    },
+    {
+      "id": "S4-A",
+      "name": "Controlled SYN Load & Rate-Limit (hping3 @ VMnet4)",
+      "src_ip": "192.168.30.100",
+      "probes": [
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 80,
+          "pps": 20,
+          "count": 200
+        }
+      ],
+      "command": "hping3 -S -p 80 -c 200 -i u50000 -d 0 192.168.20.10",
+      "baseline_real": "200/200 SA replies (0% packet loss), RTT min/avg/max = 0.7 / 2.0 / 7.2 ms",
+      "hardened_real": "9/200 SA replies (96% packet loss — OPT1 max-src-states 20 / conn-rate 15/10s triggered), RTT min/avg/max = 0.8 / 1.6 / 3.2 ms",
+      "evidence": [
+        "evidence/02-Baseline/logs/baseline-simwan-hping3.txt",
+        "evidence/04-Post-Hardening/logs/post-simwan-hping3.txt",
+        "evidence/04-Post-Hardening/pcaps/post-simwan-syn.pcap"
+      ]
+    },
+    {
+      "id": "S4-B",
+      "name": "Comparable Bandwidth & Latency (Separate iperf3 & ping)",
+      "src_ip": "192.168.10.100",
+      "probes": [
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "icmp",
+          "port": 0
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 5201
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "udp",
+          "port": 5201
+        }
+      ],
+      "command": "ping -c 20 192.168.20.10 && iperf3 -c 192.168.20.10 -t 15 -P 1 && iperf3 -c 192.168.20.10 -u -b 100M -l 1400 -t 10",
+      "baseline_real": "Ping: 0.776 ms | TCP: 718/717 Mbps (38 retr) | UDP 100M: 0% loss (0/89287, 0.202 ms jitter)",
+      "hardened_real": "Ping: 1.607 ms | TCP: 728/726 Mbps (72 retr) | UDP 100M: 0% loss (0/89288, 0.025 ms jitter)",
+      "evidence": [
+        "evidence/02-Baseline/logs/baseline-iperf3.txt",
+        "evidence/04-Post-Hardening/logs/post-iperf3.txt"
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "CIS / Lynis Audit & 1-25 Risk Reduction",
+      "src_ip": "192.168.20.10",
+      "probes": [],
+      "command": "sudo lynis audit system",
+      "baseline_real": "Ubuntu Lynis 3.1.6: 56/100 (269 tests, 2 warnings, 49 suggestions) | Total Risk (16 controls): 247",
+      "hardened_real": "Ubuntu Lynis 3.1.6: 71/100 (274 tests, 1 warning: PKGS-7392 held open-vm-tools, 28 suggestions, UFW/fail2ban [V]) | Total Risk: 53 (-78.5%)",
+      "evidence": [
+        "evidence/02-Baseline/lynis/baseline-lynis.txt",
+        "evidence/04-Post-Hardening/lynis/post-lynis.txt",
+        "evidence/03-Hardening/risk-assessment.xlsx"
+      ]
+    },
+    {
+      "id": "S6",
+      "name": "Legitimate Traffic (192.168.10.10) & DMZ->LAN Lateral Movement Block",
+      "src_ip": "192.168.10.10",
+      "probes": [
+        {
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 443
+        },
+        {
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 80
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 80
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "udp",
+          "port": 53
+        },
+        {
+          "dst_ip": "192.168.20.10",
+          "proto": "tcp",
+          "port": 22
+        },
+        {
+          "src_ip": "192.168.20.10",
+          "dst_ip": "192.168.10.10",
+          "proto": "icmp",
+          "port": 0
+        },
+        {
+          "src_ip": "192.168.20.10",
+          "dst_ip": "192.168.10.1",
+          "proto": "tcp",
+          "port": 443
+        }
+      ],
+      "command": "Mint: curl 443/80, dig @20.10, ssh omer@20.10 | DMZ: ping 192.168.10.10 & nc 192.168.10.1 443",
+      "baseline_real": "WebGUI 443: HTTP/2 200 | DMZ HTTP: 200 (nginx/1.28.3), DNS 2 ms, SSH open",
+      "hardened_real": "WebGUI 443: HTTP/2 200 (80 timeout) | DMZ HTTP: 200 (Server: nginx), DNS 1 ms, SSH: KEY_SSH_OK | DMZ->LAN: 100% loss, FW:443 timeout",
+      "evidence": [
+        "evidence/02-Baseline/logs/baseline-legit-traffic.txt",
+        "evidence/04-Post-Hardening/logs/post-legit-traffic.txt",
+        "evidence/04-Post-Hardening/logs/ubuntu-post-env.txt"
+      ]
+    }
+  ]
+}

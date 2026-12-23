@@ -1,0 +1,11 @@
+# Nmap 7.991 scan initiated Thu Nov 26 23:53:17 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/baseline_lan/nmap/baseline-lan-fw 192.168.10.1
+Nmap scan report for 192.168.10.1
+Host is up (0.00076s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT   STATE SERVICE VERSION
+53/tcp open  domain  Unbound
+80/tcp open  http    nginx
+MAC Address: 00:0C:29:1E:10:BC (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Nov 26 23:53:29 2026 -- 1 IP address (1 host up) scanned in 11.66 seconds

@@ -1,0 +1,28 @@
+# Virtual Machine disk images, snapshots, and ISO installers
+*.vmdk
+*.vmem
+*.vmsd
+*.vmsn
+*.vmx
+*.vmxf
+*.nvram
+*.iso
+*.ova
+*.ovf
+VMs/
+
+# Runtime logs & Python caches
+logs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS & Office lock/temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.xlsx
+*.tmp
+*.bak

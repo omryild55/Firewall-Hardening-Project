@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Fri Nov 27 15:36:58 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/post-simwan-out/nmap/post-simwan-fw 192.168.30.1
+Host: 192.168.30.1 ()	Status: Up
+Host: 192.168.30.1 ()	Ports: 	Ignored State: filtered (1000)
+# Nmap done at Fri Nov 27 15:37:24 2026 -- 1 IP address (1 host up) scanned in 25.81 seconds

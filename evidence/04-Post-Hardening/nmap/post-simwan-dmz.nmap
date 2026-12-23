@@ -1,0 +1,9 @@
+# Nmap 7.991 scan initiated Fri Nov 27 15:37:24 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/post-simwan-out/nmap/post-simwan-dmz 192.168.20.10
+Nmap scan report for 192.168.20.10
+Host is up (0.0014s latency).
+Not shown: 999 filtered tcp ports (no-response)
+PORT   STATE SERVICE VERSION
+80/tcp open  http    nginx
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 27 15:37:41 2026 -- 1 IP address (1 host up) scanned in 16.22 seconds

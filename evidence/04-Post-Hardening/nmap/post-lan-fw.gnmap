@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Fri Nov 27 15:16:09 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/post_lan/nmap/post-lan-fw 192.168.10.1
+Host: 192.168.10.1 ()	Status: Up
+Host: 192.168.10.1 ()	Ports: 	Ignored State: filtered (1000)
+# Nmap done at Fri Nov 27 15:16:35 2026 -- 1 IP address (1 host up) scanned in 25.95 seconds

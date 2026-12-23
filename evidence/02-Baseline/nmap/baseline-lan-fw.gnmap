@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Thu Nov 26 23:53:17 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/baseline_lan/nmap/baseline-lan-fw 192.168.10.1
+Host: 192.168.10.1 ()	Status: Up
+Host: 192.168.10.1 ()	Ports: 53/open/tcp//domain//Unbound/, 80/open/tcp//http//nginx/	Ignored State: filtered (998)
+# Nmap done at Thu Nov 26 23:53:29 2026 -- 1 IP address (1 host up) scanned in 11.66 seconds

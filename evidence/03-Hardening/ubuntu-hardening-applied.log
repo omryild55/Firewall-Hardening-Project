@@ -1,0 +1,292 @@
+=== UBUNTU-DMZ SERTLESTIRME BASLANGICI: 2026-11-27T10:36:18+00:00 ===
+[1/6] Paket listesi ve guvenlik guncellemeleri uygulanıyor (PKGS-7392)...
+open-vm-tools was already set on hold.
+Hit:1 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following packages were automatically installed and are no longer required:
+  libflashrom1 libftdi1-2 libjcat1 libjson-glib-1.0-0 libjson-glib-1.0-common
+Use 'sudo apt autoremove' to remove them.
+The following packages have been kept back:
+  linux-generic linux-headers-generic linux-image-generic
+0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following packages were automatically installed and are no longer required:
+  libflashrom1 libftdi1-2 libjcat1 libjson-glib-1.0-0 libjson-glib-1.0-common
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  bzip2 libapt-pkg-perl libauparse0t64 libauplugin1 libdpkg-perl
+  libfile-fcntllock-perl libfile-fnmatch-perl python3-pyasyncore
+  python3-pyinotify whois
+Suggested packages:
+  audispd-plugins bzip2-doc mailx monit sqlite3 debian-keyring
+  debian-tag2upload-keyring gcc | c-compiler bzr python-pyinotify-doc
+The following NEW packages will be installed:
+  apt-show-versions auditd bzip2 debsums fail2ban libapt-pkg-perl
+  libauparse0t64 libauplugin1 libdpkg-perl libfile-fcntllock-perl
+  libfile-fnmatch-perl libpam-tmpdir python3-pyasyncore python3-pyinotify
+  whois
+0 upgraded, 15 newly installed, 0 to remove and 3 not upgraded.
+Need to get 1,325 kB of archives.
+After this operation, 6,209 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 libapt-pkg-perl amd64 0.1.43 [70.5 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute/universe amd64 apt-show-versions all 0.22.16 [27.8 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 bzip2 amd64 1.0.8-6ubuntu0.1 [34.3 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 libdpkg-perl all 1.23.7ubuntu1 [289 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libfile-fnmatch-perl amd64 0.02-3build5 [9,906 B]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/universe amd64 debsums all 3.0.2.3 [41.1 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/universe amd64 fail2ban all 1.1.0-9 [421 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libauparse0t64 amd64 1:4.1.2-1ubuntu0.1 [63.4 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libauplugin1 amd64 1:4.1.2-1ubuntu0.1 [9,890 B]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu6 [32.8 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libpam-tmpdir amd64 0.11build1 [12.4 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 python3-pyasyncore all 1.0.2-3build1 [10.4 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute/main amd64 python3-pyinotify all 0.9.6-5build1 [25.5 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 whois amd64 5.6.6 [52.5 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 auditd amd64 1:4.1.2-1ubuntu0.1 [224 kB]
+Fetched 1,325 kB in 1s (1,906 kB/s)
+Selecting previously unselected package libapt-pkg-perl.
+(Reading database… (Reading database… 5%(Reading database… 10%(Reading database… 15%(Reading database… 20%(Reading database… 25%(Reading database… 30%(Reading database… 35%(Reading database… 40%(Reading database… 45%(Reading database… 50%(Reading database… 55%(Reading database… 60%(Reading database… 65%(Reading database… 70%(Reading database… 75%(Reading database… 80%(Reading database… 85%(Reading database… 90%(Reading database… 95%(Reading database… 100%(Reading database… 99272 files and directories currently installed.)
+Preparing to unpack …/00-libapt-pkg-perl_0.1.43_amd64.deb…
+Unpacking libapt-pkg-perl (0.1.43)…
+Selecting previously unselected package apt-show-versions.
+Preparing to unpack …/01-apt-show-versions_0.22.16_all.deb…
+Unpacking apt-show-versions (0.22.16)…
+Selecting previously unselected package bzip2.
+Preparing to unpack …/02-bzip2_1.0.8-6ubuntu0.1_amd64.deb…
+Unpacking bzip2 (1.0.8-6ubuntu0.1)…
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack …/03-libdpkg-perl_1.23.7ubuntu1_all.deb…
+Unpacking libdpkg-perl (1.23.7ubuntu1)…
+Selecting previously unselected package libfile-fnmatch-perl.
+Preparing to unpack …/04-libfile-fnmatch-perl_0.02-3build5_amd64.deb…
+Unpacking libfile-fnmatch-perl (0.02-3build5)…
+Selecting previously unselected package debsums.
+Preparing to unpack …/05-debsums_3.0.2.3_all.deb…
+Unpacking debsums (3.0.2.3)…
+Selecting previously unselected package fail2ban.
+Preparing to unpack …/06-fail2ban_1.1.0-9_all.deb…
+Unpacking fail2ban (1.1.0-9)…
+Selecting previously unselected package libauparse0t64:amd64.
+Preparing to unpack …/07-libauparse0t64_1%3a4.1.2-1ubuntu0.1_amd64.deb…
+Adding “diversion of /lib/x86_64-linux-gnu/libauparse.so.0 to /lib/x86_64-linux-gnu/libauparse.so.0.usr-is-merged by libauparse0t64”
+Adding “diversion of /lib/x86_64-linux-gnu/libauparse.so.0.0.0 to /lib/x86_64-linux-gnu/libauparse.so.0.0.0.usr-is-merged by libauparse0t64”
+Unpacking libauparse0t64:amd64 (1:4.1.2-1ubuntu0.1)…
+Selecting previously unselected package libauplugin1:amd64.
+Preparing to unpack …/08-libauplugin1_1%3a4.1.2-1ubuntu0.1_amd64.deb…
+Unpacking libauplugin1:amd64 (1:4.1.2-1ubuntu0.1)…
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack …/09-libfile-fcntllock-perl_0.22-4ubuntu6_amd64.deb…
+Unpacking libfile-fcntllock-perl (0.22-4ubuntu6)…
+Selecting previously unselected package libpam-tmpdir.
+Preparing to unpack …/10-libpam-tmpdir_0.11build1_amd64.deb…
+Unpacking libpam-tmpdir (0.11build1)…
+Selecting previously unselected package python3-pyasyncore.
+Preparing to unpack …/11-python3-pyasyncore_1.0.2-3build1_all.deb…
+Unpacking python3-pyasyncore (1.0.2-3build1)…
+Selecting previously unselected package python3-pyinotify.
+Preparing to unpack …/12-python3-pyinotify_0.9.6-5build1_all.deb…
+Unpacking python3-pyinotify (0.9.6-5build1)…
+Selecting previously unselected package whois.
+Preparing to unpack …/13-whois_5.6.6_amd64.deb…
+Unpacking whois (5.6.6)…
+Selecting previously unselected package auditd.
+Preparing to unpack …/14-auditd_1%3a4.1.2-1ubuntu0.1_amd64.deb…
+Unpacking auditd (1:4.1.2-1ubuntu0.1)…
+Setting up libapt-pkg-perl (0.1.43)…
+Setting up whois (5.6.6)…
+Setting up libfile-fcntllock-perl (0.22-4ubuntu6)…
+Setting up fail2ban (1.1.0-9)…
+Created symlink '/etc/systemd/system/multi-user.target.wants/fail2ban.service' → '/usr/lib/systemd/system/fail2ban.service'.
+Setting up apt-show-versions (0.22.16)…
+** initializing cache. This may take a while **
+Created symlink '/etc/systemd/system/timers.target.wants/apt-show-versions.timer' → '/usr/lib/systemd/system/apt-show-versions.timer'.
+apt-show-versions.service is a disabled or a static unit, not starting it.
+Setting up bzip2 (1.0.8-6ubuntu0.1)…
+Setting up libdpkg-perl (1.23.7ubuntu1)…
+Setting up libfile-fnmatch-perl (0.02-3build5)…
+Setting up libpam-tmpdir (0.11build1)…
+Setting up libauparse0t64:amd64 (1:4.1.2-1ubuntu0.1)…
+Setting up debsums (3.0.2.3)…
+Setting up python3-pyasyncore (1.0.2-3build1)…
+Setting up libauplugin1:amd64 (1:4.1.2-1ubuntu0.1)…
+Setting up auditd (1:4.1.2-1ubuntu0.1)…
+Created symlink '/etc/systemd/system/multi-user.target.wants/audit-rules.service' → '/usr/lib/systemd/system/audit-rules.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/auditd.service' → '/usr/lib/systemd/system/auditd.service'.
+Setting up python3-pyinotify (0.9.6-5build1)…
+Processing triggers for libc-bin (2.43-2ubuntu2.7)…
+Processing triggers for man-db (2.13.1-1build1)…
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ omer @ session #1: login[1358]
+ omer @ user manager: (sd-pam)[1707]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Synchronizing state of auditd.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable auditd
+[2/6] SSH sertlestirmesi ve Fail2ban yapilandiriliyor (UBU-02)...
+Synchronizing state of fail2ban.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable fail2ban
+[3/6] Host Firewall (UFW) yapilandiriliyor (UBU-03)...
+Backing up 'user.rules' to '/etc/ufw/user.rules.20261127_103630'
+Backing up 'before.rules' to '/etc/ufw/before.rules.20261127_103630'
+Backing up 'after.rules' to '/etc/ufw/after.rules.20261127_103630'
+Backing up 'user6.rules' to '/etc/ufw/user6.rules.20261127_103630'
+Backing up 'before6.rules' to '/etc/ufw/before6.rules.20261127_103630'
+Backing up 'after6.rules' to '/etc/ufw/after6.rules.20261127_103630'
+
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Rules updated
+Rules updated (v6)
+Rules updated
+Rules updated
+Rules updated
+Rules updated
+Logging enabled
+Firewall is active and enabled on system startup
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+80/tcp                     ALLOW IN    Anywhere                   # DMZ HTTP
+53                         ALLOW IN    192.168.10.0/24            # LAN DNS
+22/tcp                     ALLOW IN    192.168.10.10              # Mgmt SSH
+5201/tcp                   ALLOW IN    192.168.10.0/24            # iperf3 TCP
+5201/udp                   ALLOW IN    192.168.10.0/24            # iperf3 UDP
+80/tcp (v6)                ALLOW IN    Anywhere (v6)              # DMZ HTTP
+
+[4/6] Servis bannerlari gizleniyor (nginx & BIND9 - UBU-04)...
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[5/6] Kernel sysctl, modprobe ve login/banner sertlestirmesi (UBU-05)...
+* Applying /usr/lib/sysctl.d/10-apparmor.conf ...
+* Applying /usr/lib/sysctl.d/10-coredump-debian.conf ...
+* Applying /usr/lib/sysctl.d/50-default.conf ...
+* Applying /usr/lib/sysctl.d/50-pid-max.conf ...
+* Applying /usr/lib/sysctl.d/55-bufferbloat.conf ...
+* Applying /usr/lib/sysctl.d/55-console-messages.conf ...
+* Applying /usr/lib/sysctl.d/55-ipv6-privacy.conf ...
+* Applying /usr/lib/sysctl.d/55-kernel-hardening.conf ...
+* Applying /usr/lib/sysctl.d/55-magic-sysrq.conf ...
+* Applying /usr/lib/sysctl.d/55-map-count.conf ...
+* Applying /usr/lib/sysctl.d/55-network-security.conf ...
+* Applying /usr/lib/sysctl.d/55-ptrace.conf ...
+* Applying /usr/lib/sysctl.d/55-zeropage.conf ...
+* Applying /etc/sysctl.d/99-hardening.conf ...
+kernel.apparmor_restrict_unprivileged_userns = 1
+kernel.apparmor_restrict_unprivileged_unconfined = 1
+kernel.core_pattern = core
+kernel.sysrq = 0x01b6
+kernel.core_uses_pid = 1
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.ens160.rp_filter = 2
+net.ipv4.conf.lo.rp_filter = 2
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.ens160.accept_source_route = 0
+net.ipv4.conf.lo.accept_source_route = 0
+net.ipv4.conf.default.promote_secondaries = 1
+net.ipv4.conf.ens160.promote_secondaries = 1
+net.ipv4.conf.lo.promote_secondaries = 1
+net.ipv4.ping_group_range = 0 2147483647
+net.core.default_qdisc = fq_codel
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+fs.protected_regular = 2
+fs.protected_fifos = 1
+vm.max_map_count = 1048576
+kernel.pid_max = 4194304
+net.core.default_qdisc = fq_codel
+kernel.printk = 4 4 1 7
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
+kernel.kptr_restrict = 1
+kernel.sysrq = 176
+vm.max_map_count = 1048576
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.all.rp_filter = 2
+kernel.yama.ptrace_scope = 1
+vm.mmap_min_addr = 65536
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.all.log_martians = 1
+net.ipv4.conf.default.log_martians = 1
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.tcp_syncookies = 1
+kernel.kptr_restrict = 2
+kernel.dmesg_restrict = 1
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+kernel.sysrq = 0
+[6/6] iperf3 sunucusu ve dinleyen portlar dogrulaniyor...
+Netid State  Recv-Q Send-Q                     Local Address:Port Peer Address:PortProcess                                                                            
+udp   UNCONN 0      0                              127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=19023,fd=4))                                                
+udp   UNCONN 0      0                          192.168.20.10:53        0.0.0.0:*    users:(("named",pid=18994,fd=35))                                                 
+udp   UNCONN 0      0                          192.168.20.10:53        0.0.0.0:*    users:(("named",pid=18994,fd=34))                                                 
+udp   UNCONN 0      0                              127.0.0.1:53        0.0.0.0:*    users:(("named",pid=18994,fd=29))                                                 
+udp   UNCONN 0      0                              127.0.0.1:53        0.0.0.0:*    users:(("named",pid=18994,fd=28))                                                 
+udp   UNCONN 0      0                             127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=12649,fd=19))                                       
+udp   UNCONN 0      0                          127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=12649,fd=17))                                       
+udp   UNCONN 0      0                                  [::1]:323          [::]:*    users:(("chronyd",pid=19023,fd=5))                                                
+udp   UNCONN 0      0                                  [::1]:53           [::]:*    users:(("named",pid=18994,fd=38))                                                 
+udp   UNCONN 0      0                                  [::1]:53           [::]:*    users:(("named",pid=18994,fd=39))                                                 
+udp   UNCONN 0      0      [fe80::20c:29ff:fe05:1df1]%ens160:53           [::]:*    users:(("named",pid=18994,fd=42))                                                 
+udp   UNCONN 0      0      [fe80::20c:29ff:fe05:1df1]%ens160:53           [::]:*    users:(("named",pid=18994,fd=43))                                                 
+tcp   LISTEN 0      10                             127.0.0.1:53        0.0.0.0:*    users:(("named",pid=18994,fd=32))                                                 
+tcp   LISTEN 0      10                             127.0.0.1:53        0.0.0.0:*    users:(("named",pid=18994,fd=30))                                                 
+tcp   LISTEN 0      4096                       127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=12649,fd=18))                                       
+tcp   LISTEN 0      511                              0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=20717,fd=5),("nginx",pid=20716,fd=5),("nginx",pid=19041,fd=5))
+tcp   LISTEN 0      4096                             0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=18996,fd=3),("systemd",pid=1,fd=155))                          
+tcp   LISTEN 0      4096                          127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=12649,fd=20))                                       
+tcp   LISTEN 0      10                         192.168.20.10:53        0.0.0.0:*    users:(("named",pid=18994,fd=37))                                                 
+tcp   LISTEN 0      10                         192.168.20.10:53        0.0.0.0:*    users:(("named",pid=18994,fd=36))                                                 
+tcp   LISTEN 0      5                              127.0.0.1:953       0.0.0.0:*    users:(("named",pid=18994,fd=47))                                                 
+tcp   LISTEN 0      5                                  [::1]:953          [::]:*    users:(("named",pid=18994,fd=48))                                                 
+tcp   LISTEN 0      4096                                   *:5201            *:*    users:(("iperf3",pid=20734,fd=3))                                                 
+tcp   LISTEN 0      511                                 [::]:80           [::]:*    users:(("nginx",pid=20717,fd=6),("nginx",pid=20716,fd=6),("nginx",pid=19041,fd=6))
+tcp   LISTEN 0      10     [fe80::20c:29ff:fe05:1df1]%ens160:53           [::]:*    users:(("named",pid=18994,fd=44))                                                 
+tcp   LISTEN 0      10     [fe80::20c:29ff:fe05:1df1]%ens160:53           [::]:*    users:(("named",pid=18994,fd=45))                                                 
+tcp   LISTEN 0      4096                                [::]:22           [::]:*    users:(("sshd",pid=18996,fd=4),("systemd",pid=1,fd=156))                          
+tcp   LISTEN 0      10                                 [::1]:53           [::]:*    users:(("named",pid=18994,fd=40))                                                 
+tcp   LISTEN 0      10                                 [::1]:53           [::]:*    users:(("named",pid=18994,fd=41))                                                 
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- Journal matches:	_SYSTEMD_UNIT=ssh.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	0
+   `- Banned IP list:	
+=== UBUNTU-DMZ SERTLESTIRME TAMAMLANDI: 2026-11-27T10:36:31+00:00 ===

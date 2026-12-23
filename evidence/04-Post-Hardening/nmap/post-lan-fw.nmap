@@ -1,0 +1,9 @@
+# Nmap 7.991 scan initiated Fri Nov 27 15:16:09 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/post_lan/nmap/post-lan-fw 192.168.10.1
+Nmap scan report for 192.168.10.1
+Host is up (0.00080s latency).
+All 1000 scanned ports on 192.168.10.1 are in ignored states.
+Not shown: 1000 filtered tcp ports (no-response)
+MAC Address: 00:0C:29:1E:10:BC (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Nov 27 15:16:35 2026 -- 1 IP address (1 host up) scanned in 25.95 seconds

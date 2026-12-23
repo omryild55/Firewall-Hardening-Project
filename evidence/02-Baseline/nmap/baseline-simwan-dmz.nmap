@@ -1,0 +1,12 @@
+# Nmap 7.991 scan initiated Thu Nov 26 23:38:52 2026 as: /usr/lib/nmap/nmap -sS -sV -Pn -T4 --stats-every 5s -oA /tmp/baseline_simwan/nmap/baseline-simwan-dmz 192.168.20.10
+Nmap scan report for 192.168.20.10
+Host is up (0.00079s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.2p1 Ubuntu 2ubuntu3.8 (Ubuntu Linux; protocol 2.0)
+53/tcp open  domain  ISC BIND 9.20.24-1ubuntu0.5 (Ubuntu Linux)
+80/tcp open  http    nginx 1.28.3 (Ubuntu)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Nov 26 23:38:59 2026 -- 1 IP address (1 host up) scanned in 6.79 seconds

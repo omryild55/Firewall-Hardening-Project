@@ -1,0 +1,9 @@
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+logs/
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
