@@ -19,6 +19,7 @@ docker compose up --build
 ```
 
 ### Option 2: Python 3 (No External Dependencies)
+On Windows, double-click **`baslat.bat`** to start the server and open `http://127.0.0.1:8080/` automatically, or run manually:
 ```bash
 # Start the web workbench & REST API
 python -m app.server --host 127.0.0.1 --port 8080

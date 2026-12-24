@@ -19,6 +19,7 @@ docker compose up --build
 ```
 
 ### Seçenek 2: Python 3 (Ek Paket Gerektirmez)
+Windows'ta **`baslat.bat`** dosyasına çift tıklayarak sunucuyu ve tarayıcıyı (`http://127.0.0.1:8080/`) tek tıkla açabilir veya elle çalıştırabilirsiniz:
 ```bash
 # Web arayüzünü ve REST API sunucusunu başlat
 python -m app.server --host 127.0.0.1 --port 8080
