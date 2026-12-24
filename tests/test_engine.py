@@ -67,7 +67,7 @@ class TestFirewallEngine(unittest.TestCase):
         self.assertEqual(rk["hardened_total"], 53)
         self.assertEqual(rk["reduction_pct"], 78.5)
 
-    def test_11_evidence_loader_lists_all_6_folders(self) -> None:
+    def test_11_evidence_loader_lists_all_5_folders(self) -> None:
         ev = list_evidence()
         names = [f["name"] for f in ev["folders"]]
         self.assertEqual(
@@ -78,7 +78,6 @@ class TestFirewallEngine(unittest.TestCase):
                 "03-Hardening",
                 "04-Post-Hardening",
                 "05-Comparison",
-                "06-Report",
             ],
         )
         self.assertGreaterEqual(ev["total_files"], 70)

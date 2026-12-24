@@ -2,6 +2,8 @@
 
 **Language / Dil:** **English** | [Türkçe (README.tr.md)](README.tr.md)
 
+**Report & Presentation (`rapor/`):** [Final Project Report (.docx)](rapor/Final-Proje-Raporu.docx) | [Presentation Deck (.pptx)](rapor/Firewall-Hardening-Sunum.pptx) | [Markdown Report (.md)](rapor/Firewall-Hardening-Final-Report.md)
+
 A Dockerized Python web workbench, rule-engine simulator, and real VMware lab evidence archive for a Network Security final project built on **pfSense CE 2.9.2-RELEASE** and **Ubuntu Server 26.04.1 LTS** inside isolated virtual networks (`VMnet2`, `VMnet3`, `VMnet4`).
 
 Because VMware disk images (`*.vmdk`, `*.iso`) are multi-gigabyte binaries and cannot be pushed to GitHub, this repository packages:
@@ -62,8 +64,9 @@ python -m unittest discover -s tests -v
 
 ```text
 Firewall-Hardening-Project/
+├── rapor/                     # Final academic report (.docx, .md) & 10-slide presentation (.pptx)
 ├── app/                       # Python backend (rule engine, evidence loader, audit logger, HTTP/REST server)
-├── web/                       # Modular light frontend (index.html, css/style.css, js/app.js, assets/)
+├── web/                       # Modular dimmed-slate frontend (index.html, css/style.css, js/app.js, assets/)
 ├── config/
 │   └── topology.json          # Machine-readable network zones, hosts, pfSense & UFW rules, 1-25 risk controls
 ├── evidence/                  # All real VMware lab artifacts neatly grouped
@@ -71,8 +74,7 @@ Firewall-Hardening-Project/
 │   ├── 02-Baseline/           # Pre-hardening nmap, Lynis, iperf3, hping3, logs & pcaps
 │   ├── 03-Hardening/          # Checklist, 1-25 risk-assessment.xlsx, Ubuntu script, sanitized XML, screenshots
 │   ├── 04-Post-Hardening/     # Post-hardening nmap, Lynis, iperf3, hping3, logs & pcaps
-│   ├── 05-Comparison/         # before-after.xlsx & comparison-charts.png
-│   └── 06-Report/             # Final project report (.docx & .md)
+│   └── 05-Comparison/         # before-after.xlsx & comparison-charts.png
 ├── scripts/
 │   └── cli.py                 # Command-line simulation & evidence inventory tool
 ├── tests/

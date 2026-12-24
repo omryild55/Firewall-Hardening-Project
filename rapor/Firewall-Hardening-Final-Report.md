@@ -47,7 +47,7 @@ Herhangi bir ağ değişikliği yapılmadan önce Windows 11 ana bilgisayar ve s
 
 ### 1.3. İzolasyon ve Mimari Tasarım Gerekçesi
 
-![Ağ Topolojisi](../01-Architecture/network-topology.png)
+![Ağ Topolojisi](../evidence/01-Architecture/network-topology.png)
 
 1. **Gerçek WAN (`VMnet8`) ve Simüle WAN (`VMnet4`) Ayrımı:** `VMnet8` NAT arayüzü yalnızca pfSense ve kontrollü güncellemeler için dış ağ bağlantısı sağlar; okul veya gerçek ağa tarama/saldırı trafiği çıkarılmaz. Tüm dış keşif (`nmap`), yönetim erişim denemeleri (`curl`/`nc`) ve kontrollü SYN (`hping3`) testleri tamamen izole `VMnet4` (`192.168.30.0/24`) üzerinden yürütülmüştür.
 2. **Tam Host İzolasyonu ve Deterministik IP:** `VMnet2`, `VMnet3` ve `VMnet4` ağlarında VMware DHCP servisi (`UseDHCP=0`) ve Windows 11 sanal host adaptörleri (`UseAdapter=0`) kapatılmıştır (`01-Architecture/configure-vmnets.ps1`). Böylece Windows 11 host işletim sistemi test ağlarına doğrudan erişmez ve tüm testler sabit statik IP'ler üzerinden tekrarlanabilir kalır.
@@ -129,7 +129,7 @@ Tüm adımlar `03-Hardening/PFSENSE-HARDENING-REHBERI.md` ve `03-Hardening/check
 
 | `OPT1` (Simüle WAN) Kural Tablosu | `OPT2` (DMZ) Kural Tablosu |
 | :---: | :---: |
-| ![OPT1 Kuralları](../03-Hardening/screenshots/rules-opt1.png) | ![OPT2 Kuralları](../03-Hardening/screenshots/rules-opt2.jpg) |
+| ![OPT1 Kuralları](../evidence/03-Hardening/screenshots/rules-opt1.png) | ![OPT2 Kuralları](../evidence/03-Hardening/screenshots/rules-opt2.jpg) |
 
 ### 4.2. `Ubuntu Server 26.04.1 LTS` (DMZ) Yapılandırması (`UBU-01..05`)
 Sertleştirme `03-Hardening/scripts/01-ubuntu-dmz-hardening.sh` betiğiyle tekrarlanabilir biçimde uygulanmış ve çıktısı `03-Hardening/ubuntu-hardening-applied.log` dosyasına kaydedilmiştir:
@@ -159,7 +159,7 @@ Sertleştirme `03-Hardening/scripts/01-ubuntu-dmz-hardening.sh` betiğiyle tekra
 
 ### 5.2. Karşılaştırma Dashboard Grafiği ve Teknik Yorum
 
-![Öncesi Sonrası Karşılaştırma](../05-Comparison/comparison-charts.png)
+![Öncesi Sonrası Karşılaştırma](../evidence/05-Comparison/comparison-charts.png)
 
 - **Kontrollü SYN Yükü ve Performans Ayrımı:** `hping3` SYN testi (`VMnet4`) ile `iperf3` bant genişliği testi (`LAN -> DMZ`) tamamen ayrı deneyler olarak ve sabit VM kaynaklarıyla (`pfSense 2vCPU/2GB`, `Ubuntu 2vCPU/2GB`) koşulmuştur. `OPT1` kuralındaki `max-src-states 20 / max-src-conn-rate 15/10s` sınırı `20 pkt/sn` hızındaki kontrollü SYN akışının ilk `8` paketinden (`seq 0..7`) hemen sonra tetiklenerek bağlantıların **`%96`**'sını düşürmüştür; buna karşın ayrı `iperf3` deneyinde TCP throughput `718 → 728 Mbps` ve `100 Mbps` UDP testinde `0/89288` (`%0`) paket kaybı ölçülerek meşru veri düzlemi performansının korunması kanıtlanmıştır.
 - **Standart Risk Puanı Azalması (`247 → 53`):** Başlangıçta `5` Kritik, `9` Yüksek, `1` Orta ve `1` Düşük seviyede dağılan toplam `247` risk puanı, sertleştirme sonrasında `0` Kritik, `0` Yüksek, `1` Orta (`UBU-01` kalan 28 Lynis önerisi nedeniyle `2 × 3 = 6`) ve `15` Düşük seviyeye çekilerek **`53`** puana (**`-194` puan / `%78.5` azalma**) düşürülmüştür.
@@ -170,10 +170,9 @@ Sertleştirme `03-Hardening/scripts/01-ubuntu-dmz-hardening.sh` betiğiyle tekra
 
 | Klasör | İçerik ve Kanıt Dosyaları |
 | :--- | :--- |
-| [`01-Architecture/`](../01-Architecture/) | `ip-plan.md`, `network-topology.png`, `configure-vmnets.ps1`, `vmnet-change.log`, `vmnet-backup-before.*`, `vmnet-after.dat` |
-| [`02-Baseline/`](../02-Baseline/) | `KURULUM-VE-BASELINE-REHBERI.md`, `lynis/baseline-lynis.txt`, `nmap/baseline-{simwan,lan}-{fw,dmz}.{nmap,gnmap,xml}`, `logs/baseline-*.txt`, `pcaps/baseline-{simwan-mgmt,lan-mgmt,simwan-syn}.pcap`, `scripts/01..04-*.sh` |
-| [`03-Hardening/`](../03-Hardening/) | `checklist.md`, `PFSENSE-HARDENING-REHBERI.md`, `risk-assessment.xlsx`, `config-pfSense-pre-hardening.xml`, `ubuntu-hardening-applied.log`, `scripts/01-ubuntu-dmz-hardening.sh`, `screenshots/rules-opt1.png`, `screenshots/rules-opt2.jpg` |
-| [`04-Post-Hardening/`](../04-Post-Hardening/) | `lynis/post-lynis.txt`, `nmap/post-{simwan,lan}-{fw,dmz}.{nmap,gnmap,xml}`, `logs/post-*.txt`, `logs/ubuntu-post-env.txt`, `pcaps/post-{simwan-mgmt,lan-mgmt,simwan-syn}.pcap`, `scripts/01..04-*.sh` |
-| [`05-Comparison/`](../05-Comparison/) | `before-after.xlsx` (3 sekme: `Test_Senaryolari`, `Performans_Olcumleri`, `Tekrarlanabilirlik_Kaydi`), `comparison-charts.png` |
-| [`06-Report/`](../06-Report/) | `Firewall-Hardening-Final-Report.md` (bu rapor) |
-| [`07-Presentation/`](../07-Presentation/) | `Sunum-Slaytlari.md`, `Canli-Demo-Rehberi.md`, `sunum.html` |
+| [`evidence/01-Architecture/`](../evidence/01-Architecture/) | `ip-plan.md`, `network-topology.png`, `configure-vmnets.ps1`, `vmnet-change.log`, `vmnet-backup-before.*`, `vmnet-after.dat` |
+| [`evidence/02-Baseline/`](../evidence/02-Baseline/) | `lynis/baseline-lynis.txt`, `nmap/baseline-{simwan,lan}-{fw,dmz}.{nmap,gnmap,xml}`, `logs/baseline-*.txt`, `pcaps/baseline-{simwan-mgmt,lan-mgmt,simwan-syn}.pcap`, `scripts/01..04-*.sh` |
+| [`evidence/03-Hardening/`](../evidence/03-Hardening/) | `checklist.md`, `risk-assessment.xlsx`, `config-pfSense-pre-hardening.xml`, `ubuntu-hardening-applied.log`, `scripts/01-ubuntu-dmz-hardening.sh`, `screenshots/rules-opt1.png`, `screenshots/rules-opt2.jpg` |
+| [`evidence/04-Post-Hardening/`](../evidence/04-Post-Hardening/) | `lynis/post-lynis.txt`, `nmap/post-{simwan,lan}-{fw,dmz}.{nmap,gnmap,xml}`, `logs/post-*.txt`, `logs/ubuntu-post-env.txt`, `pcaps/post-{simwan-mgmt,lan-mgmt,simwan-syn}.pcap`, `scripts/01..04-*.sh` |
+| [`evidence/05-Comparison/`](../evidence/05-Comparison/) | `before-after.xlsx` (3 sekme: `Test_Senaryolari`, `Performans_Olcumleri`, `Tekrarlanabilirlik_Kaydi`), `comparison-charts.png` |
+| [`rapor/`](./) | `Final-Proje-Raporu.docx`, `Firewall-Hardening-Sunum.pptx`, `Firewall-Hardening-Final-Report.md` |

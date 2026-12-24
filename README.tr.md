@@ -2,6 +2,8 @@
 
 **Dil / Language:** **Türkçe** | [English (README.md)](README.md)
 
+**Rapor ve Sunum (`rapor/`):** [Final Proje Raporu (.docx)](rapor/Final-Proje-Raporu.docx) | [Proje Sunumu (.pptx)](rapor/Firewall-Hardening-Sunum.pptx) | [Teknik Rapor (.md)](rapor/Firewall-Hardening-Final-Report.md)
+
 İzole VMware Workstation ağları (`VMnet2`, `VMnet3`, `VMnet4`) üzerinde **pfSense CE 2.9.2-RELEASE** ve **Ubuntu Server 26.04.1 LTS** kullanılarak yürütülen Ağ Güvenliği final projesinin **Docker destekli Python web arayüzünü, kural motoru simülatörünü, birim testlerini ve tüm gerçek laboratuvar kanıtlarını** içerir.
 
 VMware disk imajları (`*.vmdk`, `*.iso`) birkaç gigabayt boyutunda olduğu için GitHub'a yüklenemez. Bunun yerine bu depo şunları bir arada sunar:
@@ -62,8 +64,9 @@ python -m unittest discover -s tests -v
 
 ```text
 Firewall-Hardening-Project/
+├── rapor/                     # Final akademik raporu (.docx, .md) ve 10 slaytlık sunum (.pptx)
 ├── app/                       # Python arka ucu (kural motoru, kanıt gezgini, denetim loglayıcı, REST API)
-├── web/                       # Modüler web arayüzü (index.html, css/style.css, js/app.js, assets/)
+├── web/                       # Modüler koyu arduvaz web arayüzü (index.html, css/style.css, js/app.js, assets/)
 ├── config/
 │   └── topology.json          # Ağ bölgeleri, makineler, pfSense & UFW kuralları, 1–25 risk kontrolleri
 ├── evidence/                  # Tüm gerçek VMware kanıt klasörleri tek çatı altında
@@ -71,8 +74,7 @@ Firewall-Hardening-Project/
 │   ├── 02-Baseline/           # Öncesi nmap, Lynis, iperf3, hping3, log & pcap'ler
 │   ├── 03-Hardening/          # Kontrol listesi, risk-assessment.xlsx, Ubuntu betiği, maskeli XML, görseller
 │   ├── 04-Post-Hardening/     # Sonrası nmap, Lynis, iperf3, hping3, log & pcap'ler
-│   ├── 05-Comparison/         # before-after.xlsx & comparison-charts.png
-│   └── 06-Report/             # Final proje raporu (.docx & .md)
+│   └── 05-Comparison/         # before-after.xlsx & comparison-charts.png
 ├── scripts/
 │   └── cli.py                 # Terminal simülatörü ve kanıt envanter aracı
 ├── tests/
