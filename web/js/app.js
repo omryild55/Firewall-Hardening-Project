@@ -187,7 +187,7 @@ function animateFlow(src, dst, verdict) {
   const [sx, sy] = xy(src);
   const [fx, fy] = [370, 192];
   const [dx, dy] = (verdict === "BLOCK" || verdict === "CLOSED") ? [fx, fy] : xy(dst);
-  dot.setAttribute("fill", verdict === "PASS" ? "#1a7f37" : (verdict === "RATE_LIMITED" ? "#9a6700" : "#cf222e"));
+  dot.setAttribute("fill", verdict === "PASS" ? "#57ab5a" : (verdict === "RATE_LIMITED" ? "#c69026" : "#e5534b"));
 
   let step = 0, total = 22;
   const iv = setInterval(() => {
@@ -451,11 +451,11 @@ function setMode(m) {
   document.getElementById("metrics-strip").innerHTML = L.metrics(h);
   const fws = document.getElementById("sg-fw-status");
   fws.textContent = h ? L.fwHard : L.fwBase;
-  fws.setAttribute("fill", h ? "#1a7f37" : "#cf222e");
+  fws.setAttribute("fill", h ? "#57ab5a" : "#e5534b");
   const dmzs = document.getElementById("sg-dmz-status");
   dmzs.textContent = h ? L.dmzHard : L.dmzBase;
-  dmzs.setAttribute("fill", h ? "#1a7f37" : "#cf222e");
-  document.getElementById("sg-fw-box").setAttribute("stroke", h ? "#1a7f37" : "#cf222e");
+  dmzs.setAttribute("fill", h ? "#57ab5a" : "#e5534b");
+  document.getElementById("sg-fw-box").setAttribute("stroke", h ? "#57ab5a" : "#e5534b");
   if (topoData) runScenario(curScenario);
 }
 
