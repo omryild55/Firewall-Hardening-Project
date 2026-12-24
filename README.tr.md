@@ -15,15 +15,15 @@ VMware disk imajları (`*.vmdk`, `*.iso`) birkaç gigabayt boyutunda olduğu iç
 ### Seçenek 1: Docker Compose (Önerilen)
 ```bash
 docker compose up --build
-# Tarayıcıda açın: http://localhost:8080/
+# Tarayıcıda açın: http://localhost:8765/
 ```
 
 ### Seçenek 2: Python 3 (Ek Paket Gerektirmez)
-Windows'ta **`baslat.bat`** dosyasına çift tıklayarak sunucuyu ve tarayıcıyı (`http://127.0.0.1:8080/`) tek tıkla açabilir veya elle çalıştırabilirsiniz:
+Windows'ta **`baslat.bat`** dosyasına çift tıklayarak sunucuyu ve tarayıcıyı (`http://127.0.0.1:8765/`) tek tıkla açabilir veya elle çalıştırabilirsiniz:
 ```bash
 # Web arayüzünü ve REST API sunucusunu başlat
-python -m app.server --host 127.0.0.1 --port 8080
-# Tarayıcıda açın: http://127.0.0.1:8080/
+python -m app.server --host 127.0.0.1 --port 8765
+# Tarayıcıda açın: http://127.0.0.1:8765/
 
 # Terminal simülatörünü ve kanıt envanterini çalıştır
 python scripts/cli.py --mode compare --lang tr
@@ -78,7 +78,7 @@ Firewall-Hardening-Project/
 ├── tests/
 │   └── test_engine.py         # 12 otomatik güvenlik birim testi
 ├── Dockerfile                 # python:3.12-slim (non-root) konteyner
-├── docker-compose.yml         # Tek komutla http://localhost:8080 yayını
+├── docker-compose.yml         # Tek komutla http://localhost:8765 yayını
 ├── Makefile                   # make run | test | cli | docker-up | docker-down
 ├── requirements.txt           # Saf Python standart kütüphanesi
 ├── README.md                  # İngilizce dokümantasyon

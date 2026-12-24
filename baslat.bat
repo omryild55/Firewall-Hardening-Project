@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Firewall Hardening Workbench (http://127.0.0.1:8080)
+title Firewall Hardening Workbench (http://127.0.0.1:8765)
 cd /d "%~dp0"
 
 set "PY_CMD="
@@ -16,10 +16,10 @@ if "%PY_CMD%"=="" (
 )
 
 echo ====================================================================
-echo  Firewall Hardening Workbench baslatiliyor: http://127.0.0.1:8080/
+echo  Firewall Hardening Workbench baslatiliyor: http://127.0.0.1:8765/
 echo  Kapatmak icin bu pencereyi kapatabilir veya Ctrl+C basabilirsiniz.
 echo ====================================================================
 
-start "" /b cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:8080/"
-%PY_CMD% -m app.server --host 127.0.0.1 --port 8080
+start "" /b cmd /c "timeout /t 2 /nobreak >nul && start http://127.0.0.1:8765/"
+%PY_CMD% -m app.server --host 127.0.0.1 --port 8765
 pause

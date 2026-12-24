@@ -63,7 +63,7 @@ def make_handler(state: WorkbenchState):
             self.wfile.write(data)
 
         def _serve_static(self, url_path: str) -> None:
-            rel = "index.html" if url_path in ("/", "") else url_path.lstrip("/")
+            rel = "index.html" if url_path in ("/", "", "/tr", "/en") else url_path.lstrip("/")
             target = (WEB_DIR / rel).resolve()
             if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
                 self._send_json({"error": "Not found"}, status=HTTPStatus.NOT_FOUND)
@@ -202,7 +202,7 @@ def run_server(host: str, port: int) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Firewall Hardening Workbench HTTP Server")
     parser.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0"))
-    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8080")))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8765")))
     args = parser.parse_args()
     run_server(args.host, args.port)
 

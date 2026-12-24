@@ -15,15 +15,15 @@ Because VMware disk images (`*.vmdk`, `*.iso`) are multi-gigabyte binaries and c
 ### Option 1: Docker Compose (Recommended)
 ```bash
 docker compose up --build
-# Open http://localhost:8080/
+# Open http://localhost:8765/
 ```
 
 ### Option 2: Python 3 (No External Dependencies)
-On Windows, double-click **`baslat.bat`** to start the server and open `http://127.0.0.1:8080/` automatically, or run manually:
+On Windows, double-click **`baslat.bat`** to start the server and open `http://127.0.0.1:8765/` automatically, or run manually:
 ```bash
 # Start the web workbench & REST API
-python -m app.server --host 127.0.0.1 --port 8080
-# Open http://127.0.0.1:8080/
+python -m app.server --host 127.0.0.1 --port 8765
+# Open http://127.0.0.1:8765/
 
 # Run the CLI simulator
 python scripts/cli.py --mode compare --lang en
@@ -78,7 +78,7 @@ Firewall-Hardening-Project/
 ├── tests/
 │   └── test_engine.py         # 12 automated unittest security assertions
 ├── Dockerfile                 # python:3.12-slim non-root container
-├── docker-compose.yml         # One-command launch on http://localhost:8080
+├── docker-compose.yml         # One-command launch on http://localhost:8765
 ├── Makefile                   # make run | test | cli | docker-up | docker-down
 ├── requirements.txt           # Pure Python stdlib
 ├── README.md                  # English documentation
