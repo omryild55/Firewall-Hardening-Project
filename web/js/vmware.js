@@ -1166,9 +1166,10 @@ Try contacting this VM's SSH server via 'ssh vsock%2114264561' from host.`;
         <div class="vmw-guide-actions">
           <button class="btn" onclick="vmwGuidePrev()" ${st.guideIdx <= 0 ? "disabled" : ""}>◀ ${L("Geri", "Prev")}</button>
           <button class="btn btn-blue" onclick="vmwGuideNext()">${st.guideIdx < 0 ? L("Turu Başlat ▶", "Start Tour ▶") : (st.guideIdx < GUIDE_STEPS.length - 1 ? L("İleri ▶", "Next ▶") : L("Başa Dön ↻", "Restart ↻"))}</button>
-          <button class="btn vmw-snap-btn ${st.snapshot === "hardened" ? "is-hard" : "is-base"}" onclick="vmwToggleSnap()">
-            🕒 ${st.snapshot === "hardened" ? L("Snapshot: Bitmiş Proje (Sonrası)", "Snapshot: Hardened (After)") : L("Snapshot: Baseline (Öncesi)", "Snapshot: Baseline (Before)")}
-          </button>
+          <div class="vmw-hard-group" role="group">
+            <button class="btn vmw-hard-btn ${st.snapshot === "hardened" ? "active-hard" : ""}" onclick="vmwSetSnap('hardened')">✓ ${L("Sertleştirmeyi Uygula", "Apply Hardening")}</button>
+            <button class="btn vmw-hard-btn ${st.snapshot === "baseline" ? "active-base" : ""}" onclick="vmwSetSnap('baseline')">✕ ${L("Sertleştirmeyi İptal Et", "Disable Hardening")}</button>
+          </div>
           <button class="btn" onclick="vmwAction('powerOnAll')">⚡ ${L("Tümünü Aç", "Power On All")}</button>
           <button class="btn" onclick="vmwToggleFullscreen()">${st.fullscreen ? "✕ " + L("Tam Ekrandan Çık", "Exit Fullscreen") : "⛶ " + L("Tam Ekran", "Fullscreen")}</button>
         </div>
@@ -1193,7 +1194,8 @@ Try contacting this VM's SSH server via 'ssh vsock%2114264561' from host.`;
           <button class="vmw-tbtn" onclick="vmwAction('powerOn','${isVm ? active : "pfsense"}')" ${isVm && vmState.power !== "off" ? "disabled" : ""}><span class="ico-play">▶</span> Power On</button>
           <button class="vmw-tbtn" onclick="vmwAction('powerOff','${isVm ? active : "pfsense"}')" ${!isVm || vmState.power === "off" ? "disabled" : ""}><span class="ico-stop">■</span> Power Off</button>
           <span class="vmw-tsep"></span>
-          <button class="vmw-tbtn" onclick="vmwToggleSnap()">🕒 Snapshot: ${st.snapshot === "hardened" ? "Bitmiş Proje" : "02-Pre-Hardening"}</button>
+          <button class="vmw-tbtn ${st.snapshot === "hardened" ? "is-t-hard" : ""}" onclick="vmwSetSnap('hardened')">✓ ${L("Sertleştirmeyi Uygula", "Apply Hardening")}</button>
+          <button class="vmw-tbtn ${st.snapshot === "baseline" ? "is-t-base" : ""}" onclick="vmwSetSnap('baseline')">✕ ${L("Sertleştirmeyi İptal Et", "Disable Hardening")}</button>
           <button class="vmw-tbtn" onclick="vmwAction('settings','${isVm ? active : "kali"}')">⚙ VM Settings</button>
           <button class="vmw-tbtn" onclick="vmwAction('vmnet')">🖧 Virtual Network Editor</button>
         </div>
@@ -1254,6 +1256,10 @@ Try contacting this VM's SSH server via 'ssh vsock%2114264561' from host.`;
     else if (act === "closeModal") { st.modal = null; render(); }
   };
   window.vmwToggleFullscreen = () => { st.fullscreen = !st.fullscreen; render(); };
+  window.vmwSetSnap = (val) => {
+    setSnapshot(val);
+    render();
+  };
   window.vmwToggleSnap = () => {
     setSnapshot(st.snapshot === "hardened" ? "baseline" : "hardened");
     render();

@@ -40,8 +40,13 @@
   gap: 6px;
   flex-wrap: wrap;
 }
-.vmw-snap-btn.is-hard { border-color: rgba(87, 171, 90, 0.55); background: var(--green-bg); color: var(--green); }
-.vmw-snap-btn.is-base { border-color: rgba(240, 101, 93, 0.55); background: var(--red-bg); color: var(--red); }
+.vmw-hard-group { display: inline-flex; gap: 4px; }
+.vmw-hard-btn.active-hard { background: #15803d; border-color: #15803d; color: #ffffff; }
+.vmw-hard-btn.active-hard:hover { background: #166534; }
+.vmw-hard-btn.active-base { background: #c62828; border-color: #c62828; color: #ffffff; }
+.vmw-hard-btn.active-base:hover { background: #991b1b; }
+.vmw-tbtn.is-t-hard { background: #15803d; border-color: #22c55e; color: #ffffff; font-weight: 700; }
+.vmw-tbtn.is-t-base { background: #b91c1c; border-color: #ef4444; color: #ffffff; font-weight: 700; }
 
 /* Main VMware Workstation Window */
 .vmw-shell {
