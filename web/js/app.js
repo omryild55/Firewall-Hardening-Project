@@ -29,6 +29,7 @@ const TEXT = {
       ["hping3 SYN (200 pkt)", "200/200 SA (%0 kayıp)", "9/200 SA (%96 kayıp)", "OPT1 hız sınırı devrede"],
     ],
     ovTopoH: "Ağ Topolojisi", ovChartH: "Öncesi / Sonrası Karşılaştırma Grafiği",
+    zoomHint: "Büyütmek için görsele tıklayın",
     stBefore: "1. Sertleştirme Öncesi (Varsayılan)", stAfter: "2. Sertleştirme Sonrası (Korumalı)",
     schematic: "Ağ Şeması ve Canlı Paket Yolu", schematicSub: "POST /api/simulate (Python kural motoru)",
     sgWan1: "WAN — VMnet8 (NAT)", sgWan2: "Yalnız paket güncelleme",
@@ -99,6 +100,7 @@ const TEXT = {
       ["hping3 SYN (200 pkts)", "200/200 SA (0% loss)", "9/200 SA (96% loss)", "OPT1 rate-limit active"],
     ],
     ovTopoH: "Network Topology", ovChartH: "Before / After Comparison Chart",
+    zoomHint: "Click image to enlarge",
     stBefore: "1. Before Hardening (Default)", stAfter: "2. After Hardening (Secured)",
     schematic: "Network Schematic & Live Packet Path", schematicSub: "POST /api/simulate (Python rule engine)",
     sgWan1: "WAN — VMnet8 (NAT)", sgWan2: "OS updates only",
@@ -401,6 +403,10 @@ function setLang(l) {
   document.getElementById("ov-perf-h").textContent = L.ovPerfH;
   document.getElementById("ov-topo-h").textContent = L.ovTopoH;
   document.getElementById("ov-chart-h").textContent = L.ovChartH;
+  const z1 = document.getElementById("ov-zoom-1");
+  const z2 = document.getElementById("ov-zoom-2");
+  if (z1) z1.textContent = L.zoomHint;
+  if (z2) z2.textContent = L.zoomHint;
   document.getElementById("st-before").textContent = L.stBefore;
   document.getElementById("st-after").textContent = L.stAfter;
   document.getElementById("lbl-schematic").textContent = L.schematic;
@@ -490,5 +496,37 @@ async function boot() {
     document.getElementById("api-status").textContent = "API offline";
   }
 }
+
+function openLightbox(src, caption) {
+  const lb = document.getElementById("img-lightbox");
+  const img = document.getElementById("lightbox-img");
+  const cap = document.getElementById("lightbox-cap");
+  if (!lb || !img) return;
+  img.src = src;
+  img.alt = caption || "";
+  if (cap) cap.textContent = caption || "";
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox(e) {
+  if (e && e.target && e.target.id !== "img-lightbox" && !e.target.classList.contains("lightbox-close")) return;
+  const lb = document.getElementById("img-lightbox");
+  if (!lb) return;
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+}
+
+document.addEventListener("click", (e) => {
+  const img = e.target.closest("figure img, .ev-viewer-body img");
+  if (!img) return;
+  const fig = img.closest("figure");
+  const cap = fig ? (fig.querySelector("figcaption")?.textContent || img.alt) : (img.alt || "");
+  openLightbox(img.src, cap);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
+});
 
 boot();

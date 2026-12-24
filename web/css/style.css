@@ -353,7 +353,7 @@ details.custom-box summary { cursor: pointer; font-weight: 600; font-size: 13px;
   font-size: 12px;
   white-space: pre-wrap;
 }
-.ev-viewer-body img { max-width: 100%; border-radius: 4px; background: #fff; }
+.ev-viewer-body img { max-width: 100%; border-radius: 4px; background: #1c2128; cursor: zoom-in; }
 
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -362,8 +362,67 @@ code { font-family: var(--mono); background: var(--subtle); padding: 1px 4px; bo
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
 figure { margin: 0; text-align: center; }
-figure img { max-width: 100%; border: 1px solid var(--border); border-radius: 4px; background: #ffffff; }
-figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+figure img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #1c2128;
+  cursor: zoom-in;
+  transition: border-color 0.15s ease;
+}
+figure img:hover { border-color: var(--blue); }
+figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(13, 17, 23, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  position: relative;
+  max-width: 95vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-inner img {
+  max-width: 95vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #1c2128;
+}
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: var(--subtle); color: #fff; }
+.lightbox-cap {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
 
 footer {
   max-width: 1240px;

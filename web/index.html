@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pfSense CE 2.9.2 &amp; Ubuntu DMZ — Firewall Hardening Workbench</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -49,21 +49,26 @@
         </div>
       </div>
 
-      <div class="two-col">
-        <div class="box">
-          <div class="box-head"><h2 id="ov-topo-h">Ağ Topolojisi</h2></div>
-          <figure>
-            <img src="/assets/network-topology.png" alt="Network Topology" />
-            <figcaption>evidence/01-Architecture/network-topology.png</figcaption>
-          </figure>
+      <div class="box">
+        <div class="box-head">
+          <h2 id="ov-topo-h">Ağ Topolojisi</h2>
+          <small id="ov-zoom-1">Büyütmek için görsele tıklayın</small>
         </div>
-        <div class="box">
-          <div class="box-head"><h2 id="ov-chart-h">Öncesi / Sonrası Karşılaştırma Grafiği</h2></div>
-          <figure>
-            <img src="/assets/comparison-charts.png" alt="Comparison Dashboard" />
-            <figcaption>evidence/05-Comparison/comparison-charts.png</figcaption>
-          </figure>
+        <figure>
+          <img src="/assets/network-topology.png?v=2" alt="Network Topology" />
+          <figcaption>evidence/01-Architecture/network-topology.png</figcaption>
+        </figure>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <h2 id="ov-chart-h">Öncesi / Sonrası Karşılaştırma Grafiği</h2>
+          <small id="ov-zoom-2">Büyütmek için görsele tıklayın</small>
         </div>
+        <figure>
+          <img src="/assets/comparison-charts.png?v=2" alt="Comparison Dashboard" />
+          <figcaption>evidence/05-Comparison/comparison-charts.png</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -278,6 +283,14 @@
     <span id="ft-right">Docker: <code>docker compose up --build</code> | CLI: <code>python scripts/cli.py --mode compare</code></span>
   </footer>
 
-  <script src="/js/app.js"></script>
+  <div id="img-lightbox" class="lightbox" onclick="closeLightbox(event)" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js?v=2"></script>
 </body>
 </html>
