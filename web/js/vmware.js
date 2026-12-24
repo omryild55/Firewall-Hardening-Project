@@ -646,7 +646,7 @@ Try contacting this VM's SSH server via 'ssh vsock%2114264561' from host.`;
         <div class="tty-helper">
           ${!st.ubuLoggedIn
             ? `<span>${L("Sanal Giriş Bilgisi:", "Virtual Login:")} <code>${VM_CRED.user}</code> / <code>${VM_CRED.pass}</code></span>
-               <button class="tty-chip accent" onclick="vmwUbuAutoLogin()">🔑 ${L("Otomatik Giriş Yap", "Auto-Login")} (omer)</button>`
+               <button class="tty-chip accent" onclick="vmwUbuAutoLogin()">🔑 ${L("Giriş Bilgilerini Otomatik Doldur & Giriş Yap", "Auto-Fill Login & Sign In")}</button>`
             : `<span>${L("Ubuntu DMZ Komutları:", "Ubuntu DMZ Commands:")}</span>
                <button class="tty-chip" onclick="vmwUbu('sudo ufw status verbose')">ufw status</button>
                <button class="tty-chip" onclick="vmwUbu('sudo fail2ban-client status sshd')">fail2ban</button>
@@ -659,6 +659,7 @@ Try contacting this VM's SSH server via 'ssh vsock%2114264561' from host.`;
         <div class="tty-input-row">
           <span class="tty-prompt">${esc(prompt)}</span>
           <input class="tty-input" id="ubu-in" type="${!st.ubuLoggedIn && vm.loginStage === "pass" ? "password" : "text"}" autocomplete="off" placeholder="${!st.ubuLoggedIn ? L("omer / Dersdenemesi55. yazıp Enter...", "Enter omer / Dersdenemesi55.") : L("Linux komutu yazıp Enter...", "Type command...")}" onkeydown="if(event.key==='Enter'){vmwUbu(this.value);}" />
+          ${!st.ubuLoggedIn ? `<button class="tty-chip accent" onclick="vmwUbuAutoLogin()">🔑 ${L("Otomatik Doldur & Giriş Yap", "Auto-Fill & Login")}</button>` : ""}
         </div>
       </div>`;
   }
@@ -1180,7 +1181,7 @@ Try contacting this VM's SSH server via 'ssh vsock%2114264561' from host.`;
             <span>${isVm ? esc(VM_META[active].name) : "Home"} - VMware Workstation</span>
           </div>
           <div class="vmw-win-btns">
-            <button class="vmw-win-btn" onclick="vmwToggleFullscreen()" title="Fullscreen">${st.fullscreen ? "❐" : "□"}</button>
+            <button class="vmw-win-btn${st.fullscreen ? " is-exit" : ""}" onclick="vmwToggleFullscreen()">${st.fullscreen ? "✕ " + L("Ekranı Küçült", "Exit Fullscreen") : "⛶ " + L("Ekranı Büyüt (Tam Ekran)", "Expand Screen")}</button>
           </div>
         </div>
 

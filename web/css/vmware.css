@@ -70,8 +70,8 @@
 /* Titlebar */
 .vmw-titlebar {
   background: #141414;
-  height: 32px;
-  padding: 0 10px;
+  min-height: 36px;
+  padding: 4px 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -88,17 +88,21 @@
   background: linear-gradient(135deg, #f38b00 0%, #0091da 100%);
   display: inline-block;
 }
-.vmw-win-btns { display: flex; gap: 4px; align-items: center; }
+.vmw-win-btns { display: flex; gap: 6px; align-items: center; }
 .vmw-win-btn {
-  background: transparent;
-  border: none;
-  color: #bdbdbd;
-  padding: 3px 9px;
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+  padding: 4px 14px;
   font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
+  white-space: nowrap;
 }
-.vmw-win-btn:hover { background: #333333; color: #fff; }
+.vmw-win-btn:hover { background: #1d4ed8; color: #fff; }
+.vmw-win-btn.is-exit { background: #b91c1c; border-color: #ef4444; }
+.vmw-win-btn.is-exit:hover { background: #991b1b; }
 
 /* Menubar & Toolbar */
 .vmw-menubar {
@@ -412,7 +416,15 @@
   font-family: var(--mono);
 }
 .tty-chip:hover { background: #323a46; border-color: #58a6ff; color: #fff; }
-.tty-chip.accent { background: rgba(87, 171, 90, 0.2); border-color: #57ab5a; color: #9be9a8; }
+.tty-chip.accent {
+  background: #15803d;
+  border-color: #22c55e;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 5px 12px;
+  font-family: "Segoe UI", sans-serif;
+}
+.tty-chip.accent:hover { background: #166534; border-color: #4ade80; }
 
 .tty-output {
   flex: 1;
