@@ -863,3 +863,15 @@
   justify-content: flex-end;
   gap: 8px;
 }
+.vmw-shell .btn, .vmw-modal .btn {
+  background: #38383c;
+  color: #f1f5f9;
+  border-color: #52525b;
+}
+.vmw-shell .btn:hover, .vmw-modal .btn:hover { background: #4a4a52; }
+.vmw-shell .btn-blue, .vmw-modal .btn-blue {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+.vmw-shell .btn-blue:hover, .vmw-modal .btn-blue:hover { background: #1d4ed8; }

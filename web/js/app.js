@@ -5,6 +5,10 @@ const TEXT = {
     title: "pfSense CE 2.9.2 & Ubuntu DMZ — Firewall Sertleştirme Laboratuvarı",
     desc: "İzole VMware ortamında toplanan gerçek kanıtları inceleyin, pfSense ve UFW kurallarını Python API üzerinden canlı test edin.",
     tabs: ["Genel Bakış & Mimari", "Ağ Simülatörü", "Firewall & DMZ Kuralları", "Kanıt Gezgini (Canlı)", "Risk Matrisi (1–25)", "Sanal Lab (VMware 4 VM)"],
+    heroBadge: "CANLI SANAL LAB",
+    heroTitle: "4 Sanal Makineli Canlı VMware Simülasyonu (pfSense · Linux Mint · Ubuntu DMZ · Kali)",
+    heroSub: "Canlı test yapmak, masaüstlerini ve kuralları sanal makinelerde incelemek için buraya tıklayın",
+    heroBtn: "Canlı Testi Aç ▶",
     ovCards: [
       ["Firewall Açık Port", "0 / 1000", "Dış 3→0 | Yetkisiz LAN 2→0"],
       ["1–25 Risk Puanı", "247 → 53", "-%78.5 azalma (0 Kritik, 0 Yüksek)"],
@@ -80,6 +84,10 @@ const TEXT = {
     title: "pfSense CE 2.9.2 & Ubuntu DMZ — Firewall Hardening Workbench",
     desc: "Browse real VMware lab artifacts on disk and test pfSense + UFW firewall rules live against the Python simulation API.",
     tabs: ["Overview & Architecture", "Network Simulator", "Hardening Rules", "Evidence Explorer (Live)", "Risk Matrix (1–25)", "Virtual Lab (VMware 4 VMs)"],
+    heroBadge: "LIVE VIRTUAL LAB",
+    heroTitle: "Interactive 4-VM VMware Digital Twin (pfSense · Linux Mint · Ubuntu DMZ · Kali)",
+    heroSub: "Click here to launch live virtual machines, inspect desktops, and run real firewall tests",
+    heroBtn: "Launch Live Lab ▶",
     ovCards: [
       ["Firewall Open Ports", "0 / 1000", "SimWAN 3→0 | Unauth LAN 2→0"],
       ["1–25 Risk Score", "247 → 53", "-78.5% reduction (0 Crit, 0 High)"],
@@ -427,6 +435,14 @@ function setLang(l) {
   document.getElementById("lang-en").className = "lang-btn" + (lang === "en" ? " active" : "");
   document.getElementById("ui-title").textContent = L.title;
   document.getElementById("ui-desc").textContent = L.desc;
+  const hb = document.getElementById("hero-lab-badge");
+  const ht = document.getElementById("hero-lab-title");
+  const hs = document.getElementById("hero-lab-sub");
+  const hbtn = document.getElementById("hero-lab-btn");
+  if (hb) hb.textContent = L.heroBadge;
+  if (ht) ht.textContent = L.heroTitle;
+  if (hs) hs.textContent = L.heroSub;
+  if (hbtn) hbtn.textContent = L.heroBtn;
   L.tabs.forEach((t, i) => { document.getElementById(`nt-${i + 1}`).textContent = t; });
   document.getElementById("ov-arch-h").textContent = L.ovArchH;
   document.getElementById("ov-arch-p").textContent = L.ovArchP;
@@ -499,11 +515,11 @@ function setMode(m) {
   }
   const fws = document.getElementById("sg-fw-status");
   fws.textContent = h ? L.fwHard : L.fwBase;
-  fws.setAttribute("fill", h ? "#57ab5a" : "#e5534b");
+  fws.setAttribute("fill", h ? "#15803d" : "#c62828");
   const dmzs = document.getElementById("sg-dmz-status");
   dmzs.textContent = h ? L.dmzHard : L.dmzBase;
-  dmzs.setAttribute("fill", h ? "#57ab5a" : "#e5534b");
-  document.getElementById("sg-fw-box").setAttribute("stroke", h ? "#57ab5a" : "#e5534b");
+  dmzs.setAttribute("fill", h ? "#15803d" : "#c62828");
+  document.getElementById("sg-fw-box").setAttribute("stroke", h ? "#15803d" : "#c62828");
   renderTestList();
   if (topoData) runScenario(curScenario);
 }
@@ -512,7 +528,13 @@ function openTab(id, btn) {
   document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
+  if (btn) btn.classList.add("active");
+  const cta = document.getElementById("vmware-hero-cta");
+  if (cta) cta.classList.toggle("is-active", id === "v-vmware");
+}
+
+function openVmwareLab() {
+  openTab("v-vmware", document.getElementById("nt-6"));
 }
 
 async function boot() {
