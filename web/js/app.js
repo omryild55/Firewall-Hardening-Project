@@ -30,6 +30,10 @@ const TEXT = {
     ],
     ovTopoH: "Ağ Topolojisi", ovChartH: "Öncesi / Sonrası Karşılaştırma Grafiği",
     zoomHint: "Büyütmek için görsele tıklayın",
+    openNewTab: "Yeni Sekme",
+    exposedWord: "GÜVENLİK AÇIĞI — SALDIRGAN GEÇTİ (RİSK)",
+    bannerBase: "<strong>UYARI — Varsayılan (Korumasız) Durum:</strong> pfSense WebGUI dış ağa ve tüm LAN'a açık (<code>53, 80, 443</code>), OPT1 SYN hız sınırı yok, Ubuntu UFW &amp; fail2ban kapalı (<code>Risk: 247 — 5 Kritik, 9 Yüksek</code>).",
+    bannerHard: "<strong>KORUMALI — Sertleştirilmiş Durum:</strong> Firewall dış/yetkisiz açık port <code>0/1000</code>, WebGUI yalnız <code>192.168.10.10</code>, OPT1 SYN hız sınırı <code>%96</code> blok, DMZ→LAN engelli (<code>Risk: 53 — 0 Kritik, 0 Yüksek</code>).",
     stBefore: "1. Sertleştirme Öncesi (Varsayılan)", stAfter: "2. Sertleştirme Sonrası (Korumalı)",
     schematic: "Ağ Şeması ve Canlı Paket Yolu", schematicSub: "POST /api/simulate (Python kural motoru)",
     sgWan1: "WAN — VMnet8 (NAT)", sgWan2: "Yalnız paket güncelleme",
@@ -101,6 +105,10 @@ const TEXT = {
     ],
     ovTopoH: "Network Topology", ovChartH: "Before / After Comparison Chart",
     zoomHint: "Click image to enlarge",
+    openNewTab: "New Tab",
+    exposedWord: "EXPOSED — ATTACKER PASSED (RISK)",
+    bannerBase: "<strong>WARNING — Default (Exposed) State:</strong> pfSense WebGUI exposed to external &amp; all LAN (<code>53, 80, 443</code>), no OPT1 SYN rate-limit, Ubuntu UFW &amp; fail2ban inactive (<code>Risk: 247 — 5 Critical, 9 High</code>).",
+    bannerHard: "<strong>PROTECTED — Hardened State:</strong> Firewall external/unauth open ports <code>0/1000</code>, WebGUI restricted to <code>192.168.10.10</code>, OPT1 SYN rate-limit <code>96%</code> block, DMZ→LAN blocked (<code>Risk: 53 — 0 Critical, 0 High</code>).",
     stBefore: "1. Before Hardening (Default)", stAfter: "2. After Hardening (Secured)",
     schematic: "Network Schematic & Live Packet Path", schematicSub: "POST /api/simulate (Python rule engine)",
     sgWan1: "WAN — VMnet8 (NAT)", sgWan2: "OS updates only",
@@ -156,6 +164,19 @@ const SCENARIO_LABELS = {
   "S6": { tr: "Yetkili yönetici erişimi & DMZ'den LAN'a sıçrama engeli", en: "Authorized admin access & DMZ→LAN block" }
 };
 
+const SCENARIO_BADGES = {
+  "S1-A": { baseline: { cls: "tag-block", tr: "3+3 AÇIK", en: "3+3 OPEN" }, hardened: { cls: "tag-pass", tr: "FW 0 / DMZ 1", en: "FW 0 / DMZ 1" } },
+  "S1-B": { baseline: { cls: "tag-block", tr: "2+3 AÇIK", en: "2+3 OPEN" }, hardened: { cls: "tag-pass", tr: "FW 0 / DMZ 2", en: "FW 0 / DMZ 2" } },
+  "S2":   { baseline: { cls: "tag-block", tr: "WebGUI AÇIK", en: "EXPOSED" }, hardened: { cls: "tag-pass", tr: "ENGELLENDİ", en: "BLOCKED" } },
+  "S3":   { baseline: { cls: "tag-rate",  tr: "30 DENEME", en: "30 TRIES" }, hardened: { cls: "tag-pass", tr: "3 DENEME + BAN", en: "3 TRIES + BAN" } },
+  "S4-A": { baseline: { cls: "tag-block", tr: "%0 ENGEL", en: "0% BLOCK" }, hardened: { cls: "tag-rate", tr: "%96 LİMİT", en: "96% LIMIT" } },
+  "S4-B": { baseline: { cls: "tag-neutral", tr: "718 Mbps", en: "718 Mbps" }, hardened: { cls: "tag-pass", tr: "728 Mbps OK", en: "728 Mbps OK" } },
+  "S5":   { baseline: { cls: "tag-block", tr: "56/100 · RİSK 247", en: "56/100 · RISK 247" }, hardened: { cls: "tag-pass", tr: "71/100 · RİSK 53", en: "71/100 · RISK 53" } },
+  "S6":   { baseline: { cls: "tag-block", tr: "DMZ→LAN AÇIK", en: "UNISOLATED" }, hardened: { cls: "tag-pass", tr: "İZİNLİ + İZOLE", en: "OK + ISOLATED" } }
+};
+
+const ATTACK_SCENARIOS = new Set(["S1-A", "S1-B", "S2", "S3", "S4-A"]);
+
 let lang = (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
 let mode = "hardened";
 let curScenario = "S1-A";
@@ -173,9 +194,9 @@ function xy(ip) {
   return [370, 192];
 }
 
-function animateFlow(src, dst, verdict) {
+function animateFlow(src, dst, verdict, isRiskPass = false) {
   document.querySelectorAll(".wire").forEach(w => w.classList.remove("wire-pass", "wire-block", "wire-rate"));
-  const cls = verdict === "PASS" ? "wire-pass" : (verdict === "RATE_LIMITED" ? "wire-rate" : "wire-block");
+  const cls = isRiskPass ? "wire-block" : (verdict === "PASS" ? "wire-pass" : (verdict === "RATE_LIMITED" ? "wire-rate" : "wire-block"));
   const ids = [];
   if (src === "192.168.30.100" || dst === "192.168.30.100") ids.push("w-opt1");
   if (src === "192.168.20.10" || dst === "192.168.20.10") ids.push("w-opt2");
@@ -189,7 +210,7 @@ function animateFlow(src, dst, verdict) {
   const [sx, sy] = xy(src);
   const [fx, fy] = [370, 192];
   const [dx, dy] = (verdict === "BLOCK" || verdict === "CLOSED") ? [fx, fy] : xy(dst);
-  dot.setAttribute("fill", verdict === "PASS" ? "#57ab5a" : (verdict === "RATE_LIMITED" ? "#c69026" : "#e5534b"));
+  dot.setAttribute("fill", isRiskPass ? "#e5534b" : (verdict === "PASS" ? "#57ab5a" : (verdict === "RATE_LIMITED" ? "#c69026" : "#e5534b")));
 
   let step = 0, total = 22;
   const iv = setInterval(() => {
@@ -222,9 +243,12 @@ function renderTestList() {
   box.innerHTML = topoData.scenarios.map((sc, idx) => {
     const lbl = SCENARIO_LABELS[sc.id] ? SCENARIO_LABELS[sc.id][lang] : sc.name;
     const act = sc.id === curScenario ? " active" : "";
+    const bInfo = SCENARIO_BADGES[sc.id] ? SCENARIO_BADGES[sc.id][mode] : null;
+    const bCls = bInfo ? bInfo.cls : "tag-neutral";
+    const bTxt = bInfo ? bInfo[lang] : sc.id;
     return `<button class="test-item${act}" onclick="runScenario('${sc.id}')">
       <span><span class="t-name">${idx + 1}. ${lbl}</span><span class="t-sub">${sc.command}</span></span>
-      <span class="tag tag-neutral">${sc.id}</span>
+      <span class="tag ${bCls}">${bTxt}</span>
     </button>`;
   }).join("");
 }
@@ -244,10 +268,16 @@ async function runScenario(id) {
   const src = first ? first.src_ip : data.scenario.src_ip;
   const dst = first ? first.dst_ip : data.scenario.src_ip;
 
-  animateFlow(src, dst, verdict);
+  const isRiskPass = mode === "baseline" && ATTACK_SCENARIOS.has(id) && verdict === "PASS";
+  animateFlow(src, dst, verdict, isRiskPass);
   const expBox = document.getElementById("explain-box");
-  expBox.className = "explain-box " + (verdict === "PASS" ? "st-pass" : (verdict === "RATE_LIMITED" ? "st-rate" : (verdict === "AUDIT" ? "" : "st-block")));
-  document.getElementById("explain-title").textContent = `${id} — ${TEXT[lang].vWord[verdict] || verdict}`;
+  const stCls = isRiskPass
+    ? "st-block"
+    : (verdict === "PASS" ? "st-pass" : (verdict === "RATE_LIMITED" ? "st-rate" : (verdict === "AUDIT" ? (mode === "baseline" ? "st-block" : "st-pass") : "st-block")));
+  expBox.className = "explain-box " + stCls;
+  document.getElementById("explain-title").textContent = isRiskPass
+    ? `${id} — ${TEXT[lang].exposedWord}`
+    : `${id} — ${TEXT[lang].vWord[verdict] || verdict}`;
   document.getElementById("explain-body").textContent = data.real_lab_output;
   document.getElementById("explain-meta").textContent = first ? `${lang === "tr" ? "Eşleşen Kural" : "Matched Rule"}: ${first.matched_rule}` : `Command: ${data.scenario.command}`;
 
@@ -336,7 +366,7 @@ async function openEvidenceFile(relPath, kind, btn) {
   const body = document.getElementById("ev-viewer-body");
 
   if (kind === "image") {
-    body.innerHTML = `<img src="/api/evidence/file?path=${encodeURIComponent(relPath)}&raw=1" alt="${relPath}" />`;
+    body.innerHTML = `<img src="/api/evidence/file?path=${encodeURIComponent(relPath)}&raw=1" alt="evidence/${relPath}" /><div class="ev-img-hint">${TEXT[lang].zoomHint}</div>`;
     refreshLogs();
     return;
   }
@@ -405,8 +435,14 @@ function setLang(l) {
   document.getElementById("ov-chart-h").textContent = L.ovChartH;
   const z1 = document.getElementById("ov-zoom-1");
   const z2 = document.getElementById("ov-zoom-2");
+  const rz1 = document.getElementById("r-zoom-1");
+  const rz2 = document.getElementById("r-zoom-2");
+  const lbOpen = document.getElementById("lightbox-open");
   if (z1) z1.textContent = L.zoomHint;
   if (z2) z2.textContent = L.zoomHint;
+  if (rz1) rz1.textContent = L.zoomHint;
+  if (rz2) rz2.textContent = L.zoomHint;
+  if (lbOpen) lbOpen.textContent = L.openNewTab;
   document.getElementById("st-before").textContent = L.stBefore;
   document.getElementById("st-after").textContent = L.stAfter;
   document.getElementById("lbl-schematic").textContent = L.schematic;
@@ -455,6 +491,11 @@ function setMode(m) {
   document.getElementById("st-before").className = "state-btn" + (!h ? " active-before" : "");
   document.getElementById("st-after").className = "state-btn" + (h ? " active-after" : "");
   document.getElementById("metrics-strip").innerHTML = L.metrics(h);
+  const banner = document.getElementById("mode-banner");
+  if (banner) {
+    banner.className = "mode-banner " + (h ? "is-hardened" : "is-baseline");
+    banner.innerHTML = h ? L.bannerHard : L.bannerBase;
+  }
   const fws = document.getElementById("sg-fw-status");
   fws.textContent = h ? L.fwHard : L.fwBase;
   fws.setAttribute("fill", h ? "#57ab5a" : "#e5534b");
@@ -462,6 +503,7 @@ function setMode(m) {
   dmzs.textContent = h ? L.dmzHard : L.dmzBase;
   dmzs.setAttribute("fill", h ? "#57ab5a" : "#e5534b");
   document.getElementById("sg-fw-box").setAttribute("stroke", h ? "#57ab5a" : "#e5534b");
+  renderTestList();
   if (topoData) runScenario(curScenario);
 }
 
@@ -497,20 +539,51 @@ async function boot() {
   }
 }
 
+let lbZoom = 1;
+
+function applyLightboxZoom() {
+  const stage = document.getElementById("lightbox-stage");
+  const img = document.getElementById("lightbox-img");
+  const pct = document.getElementById("lightbox-pct");
+  if (!stage || !img) return;
+  if (lbZoom <= 1) {
+    stage.classList.remove("is-zoomed");
+    img.style.width = "";
+  } else {
+    stage.classList.add("is-zoomed");
+    img.style.width = `${Math.round(lbZoom * 100)}%`;
+  }
+  if (pct) pct.textContent = `${Math.round(lbZoom * 100)}%`;
+}
+
+function zoomLightbox(delta) {
+  lbZoom = Math.min(2.5, Math.max(0.5, Number((lbZoom + delta).toFixed(2))));
+  applyLightboxZoom();
+}
+
+function resetLightboxZoom() {
+  lbZoom = 1;
+  applyLightboxZoom();
+}
+
 function openLightbox(src, caption) {
   const lb = document.getElementById("img-lightbox");
   const img = document.getElementById("lightbox-img");
   const cap = document.getElementById("lightbox-cap");
+  const openLink = document.getElementById("lightbox-open");
   if (!lb || !img) return;
+  lbZoom = 1;
   img.src = src;
   img.alt = caption || "";
   if (cap) cap.textContent = caption || "";
+  if (openLink) openLink.href = src;
+  applyLightboxZoom();
   lb.classList.add("open");
   lb.setAttribute("aria-hidden", "false");
 }
 
 function closeLightbox(e) {
-  if (e && e.target && e.target.id !== "img-lightbox" && !e.target.classList.contains("lightbox-close")) return;
+  if (e && e.target && e.target.id !== "img-lightbox" && !e.target.classList.contains("lightbox-close-btn")) return;
   const lb = document.getElementById("img-lightbox");
   if (!lb) return;
   lb.classList.remove("open");
@@ -518,10 +591,15 @@ function closeLightbox(e) {
 }
 
 document.addEventListener("click", (e) => {
-  const img = e.target.closest("figure img, .ev-viewer-body img");
+  if (e.target && e.target.id === "lightbox-img") {
+    lbZoom = lbZoom > 1 ? 1 : 1.6;
+    applyLightboxZoom();
+    return;
+  }
+  const img = e.target.closest("img:not(#lightbox-img)");
   if (!img) return;
   const fig = img.closest("figure");
-  const cap = fig ? (fig.querySelector("figcaption")?.textContent || img.alt) : (img.alt || "");
+  const cap = fig ? (fig.querySelector("figcaption")?.textContent || img.alt) : (img.alt || img.src);
   openLightbox(img.src, cap);
 });
 

@@ -143,6 +143,30 @@ main { max-width: 1240px; margin: 0 auto; padding: 20px 20px 44px; }
 .metrics-inline .c-ok { color: var(--green); }
 .metrics-inline .c-bad { color: var(--red); }
 
+.mode-banner {
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+}
+.mode-banner.is-baseline {
+  background: rgba(229, 83, 75, 0.13);
+  border-color: rgba(229, 83, 75, 0.45);
+  border-left-color: var(--red);
+  color: var(--ink);
+}
+.mode-banner.is-baseline strong { color: var(--red); }
+.mode-banner.is-hardened {
+  background: rgba(87, 171, 90, 0.11);
+  border-color: rgba(87, 171, 90, 0.4);
+  border-left-color: var(--green);
+  color: var(--ink);
+}
+.mode-banner.is-hardened strong { color: var(--green); }
+
 .sim-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
 @media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
 
@@ -353,7 +377,16 @@ details.custom-box summary { cursor: pointer; font-weight: 600; font-size: 13px;
   font-size: 12px;
   white-space: pre-wrap;
 }
-.ev-viewer-body img { max-width: 100%; border-radius: 4px; background: #1c2128; cursor: zoom-in; }
+.ev-viewer-body img {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #1c2128;
+  cursor: zoom-in;
+  transition: border-color 0.15s ease;
+}
+.ev-viewer-body img:hover { border-color: var(--blue); }
+.ev-img-hint { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; color: var(--muted); margin-top: 8px; }
 
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -383,45 +416,62 @@ figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
   background: rgba(13, 17, 23, 0.92);
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
 }
 .lightbox.open { display: flex; }
-.lightbox-inner {
-  position: relative;
-  max-width: 95vw;
-  max-height: 92vh;
+.lightbox-dialog {
+  width: 94vw;
+  height: 92vh;
+  max-width: 1500px;
+  background: var(--paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
 }
-.lightbox-inner img {
-  max-width: 95vw;
-  max-height: 85vh;
+.lightbox-actions { display: flex; gap: 6px; align-items: center; }
+.lightbox-actions a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.lightbox-close-btn { border-color: rgba(229, 83, 75, 0.45); color: var(--red); }
+.lightbox-close-btn:hover { background: var(--red-bg); }
+.lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #14181e;
+}
+.lightbox-stage.is-zoomed { align-items: flex-start; justify-content: flex-start; }
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: #1c2128;
+  border-radius: 4px;
+  transition: width 0.12s ease;
+  cursor: zoom-in;
 }
-.lightbox-close {
-  position: absolute;
-  top: -14px;
-  right: -14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
+.lightbox-stage.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
 }
-.lightbox-close:hover { background: var(--subtle); color: #fff; }
 .lightbox-cap {
-  margin-top: 10px;
   font-size: 12.5px;
-  color: var(--muted);
+  color: var(--ink);
   font-family: var(--mono);
+  word-break: break-all;
 }
 
 footer {

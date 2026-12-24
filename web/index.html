@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pfSense CE 2.9.2 &amp; Ubuntu DMZ — Firewall Hardening Workbench</title>
-  <link rel="stylesheet" href="/css/style.css?v=2" />
+  <link rel="stylesheet" href="/css/style.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -55,7 +55,7 @@
           <small id="ov-zoom-1">Büyütmek için görsele tıklayın</small>
         </div>
         <figure>
-          <img src="/assets/network-topology.png?v=2" alt="Network Topology" />
+          <img src="/assets/network-topology.png?v=3" alt="Network Topology" />
           <figcaption>evidence/01-Architecture/network-topology.png</figcaption>
         </figure>
       </div>
@@ -66,7 +66,7 @@
           <small id="ov-zoom-2">Büyütmek için görsele tıklayın</small>
         </div>
         <figure>
-          <img src="/assets/comparison-charts.png?v=2" alt="Comparison Dashboard" />
+          <img src="/assets/comparison-charts.png?v=3" alt="Comparison Dashboard" />
           <figcaption>evidence/05-Comparison/comparison-charts.png</figcaption>
         </figure>
       </div>
@@ -81,6 +81,7 @@
         </div>
         <div class="metrics-inline" id="metrics-strip"></div>
       </div>
+      <div id="mode-banner" class="mode-banner"></div>
 
       <div class="sim-grid">
         <div>
@@ -92,8 +93,8 @@
             <div class="schematic-wrap">
               <svg viewBox="0 0 740 390">
                 <line id="w-wan" class="wire" x1="370" y1="62" x2="370" y2="142" />
-                <line id="w-opt1" class="wire" x1="175" y1="192" x2="275" y2="192" />
-                <line id="w-opt2" class="wire" x1="465" y1="192" x2="565" y2="192" />
+                <line id="w-opt1" class="wire" x1="175" y1="192" x2="262" y2="192" />
+                <line id="w-opt2" class="wire" x1="478" y1="192" x2="565" y2="192" />
                 <line id="w-mint" class="wire" x1="330" y1="242" x2="210" y2="308" />
                 <line id="w-lankali" class="wire" x1="410" y1="242" x2="530" y2="308" />
 
@@ -107,10 +108,10 @@
                 <text x="93" y="205" fill="#8b949e" font-size="11.5" font-family="Consolas,monospace" text-anchor="middle">192.168.30.100</text>
                 <text x="93" y="224" fill="#8b949e" font-size="10" text-anchor="middle">DHCP Kapalı | Host İzole</text>
 
-                <rect id="sg-fw-box" x="275" y="142" width="190" height="100" rx="6" fill="#22272e" stroke="#57ab5a" stroke-width="2" />
+                <rect id="sg-fw-box" x="262" y="142" width="216" height="100" rx="6" fill="#22272e" stroke="#57ab5a" stroke-width="2" />
                 <text id="sg-fw1" x="370" y="164" fill="#539bf5" font-size="10.5" font-weight="700" text-anchor="middle">GÜVENLİK DUVARI</text>
                 <text x="370" y="184" fill="#cdd9e5" font-size="13.5" font-weight="700" text-anchor="middle">pfSense CE 2.9.2</text>
-                <text x="370" y="203" fill="#8b949e" font-size="10.5" font-family="Consolas,monospace" text-anchor="middle">OPT1 .30.1 | LAN .10.1 | DMZ .20.1</text>
+                <text x="370" y="203" fill="#8b949e" font-size="9.8" font-family="Consolas,monospace" text-anchor="middle">OPT1 .30.1 | LAN .10.1 | DMZ .20.1</text>
                 <text id="sg-fw-status" x="370" y="225" fill="#57ab5a" font-size="11" font-weight="700" text-anchor="middle">Durum: Sertleştirilmiş</text>
 
                 <rect x="565" y="146" width="163" height="92" rx="6" fill="#22272e" stroke="#539bf5" stroke-width="1.6" />
@@ -225,16 +226,22 @@
       </div>
       <div class="two-col">
         <div class="box">
-          <div class="box-head"><h2 id="r-img1-h">OPT1 (Simüle WAN) Kural Ekran Görüntüsü</h2></div>
+          <div class="box-head">
+            <h2 id="r-img1-h">OPT1 (Simüle WAN) Kural Ekran Görüntüsü</h2>
+            <small id="r-zoom-1">Büyütmek için görsele tıklayın</small>
+          </div>
           <figure>
-            <img src="/assets/rules-opt1.png" alt="OPT1 rules" />
+            <img src="/assets/rules-opt1.png?v=3" alt="OPT1 rules" />
             <figcaption>evidence/03-Hardening/screenshots/rules-opt1.png</figcaption>
           </figure>
         </div>
         <div class="box">
-          <div class="box-head"><h2 id="r-img2-h">OPT2 (DMZ) Kural Ekran Görüntüsü</h2></div>
+          <div class="box-head">
+            <h2 id="r-img2-h">OPT2 (DMZ) Kural Ekran Görüntüsü</h2>
+            <small id="r-zoom-2">Büyütmek için görsele tıklayın</small>
+          </div>
           <figure>
-            <img src="/assets/rules-opt2.jpg" alt="OPT2 rules" />
+            <img src="/assets/rules-opt2.jpg?v=3" alt="OPT2 rules" />
             <figcaption>evidence/03-Hardening/screenshots/rules-opt2.jpg</figcaption>
           </figure>
         </div>
@@ -284,13 +291,23 @@
   </footer>
 
   <div id="img-lightbox" class="lightbox" onclick="closeLightbox(event)" aria-hidden="true">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-      <img id="lightbox-img" src="" alt="" />
-      <div id="lightbox-cap" class="lightbox-cap"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span id="lightbox-cap" class="lightbox-cap"></span>
+        <div class="lightbox-actions">
+          <button type="button" class="btn" onclick="zoomLightbox(-0.25)" title="Zoom out">−</button>
+          <button type="button" class="btn" id="lightbox-pct" onclick="resetLightboxZoom()">100%</button>
+          <button type="button" class="btn" onclick="zoomLightbox(0.25)" title="Zoom in">+</button>
+          <a id="lightbox-open" class="btn" href="#" target="_blank" rel="noopener">Yeni Sekme</a>
+          <button type="button" class="btn lightbox-close-btn" onclick="closeLightbox()" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="lightbox-stage" class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
     </div>
   </div>
 
-  <script src="/js/app.js?v=2"></script>
+  <script src="/js/app.js?v=3"></script>
 </body>
 </html>
