@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pfSense CE 2.9.2 &amp; Ubuntu DMZ — Firewall Hardening Workbench</title>
-  <link rel="stylesheet" href="/css/style.css?v=3" />
+  <link rel="stylesheet" href="/css/style.css?v=4" />
+  <link rel="stylesheet" href="/css/vmware.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -28,6 +29,7 @@
         <button id="nt-3" class="nav-tab" onclick="openTab('v-rules', this)">Firewall &amp; DMZ Kuralları</button>
         <button id="nt-4" class="nav-tab" onclick="openTab('v-evidence', this)">Kanıt Gezgini (Canlı)</button>
         <button id="nt-5" class="nav-tab" onclick="openTab('v-risk', this)">Risk Matrisi (1–25)</button>
+        <button id="nt-6" class="nav-tab" onclick="openTab('v-vmware', this)">Sanal Lab (VMware 4 VM)</button>
       </nav>
     </div>
   </header>
@@ -98,37 +100,37 @@
                 <line id="w-mint" class="wire" x1="330" y1="242" x2="210" y2="308" />
                 <line id="w-lankali" class="wire" x1="410" y1="242" x2="530" y2="308" />
 
-                <rect x="265" y="10" width="210" height="52" rx="6" fill="#2d333b" stroke="#545d68" stroke-width="1.5" />
-                <text id="sg-wan1" x="370" y="31" fill="#cdd9e5" font-size="11.5" font-weight="700" text-anchor="middle">WAN — VMnet8 (NAT)</text>
-                <text id="sg-wan2" x="370" y="49" fill="#8b949e" font-size="10.5" text-anchor="middle">Yalnız paket güncelleme</text>
+                <rect x="265" y="10" width="210" height="52" rx="6" fill="#394452" stroke="#627286" stroke-width="1.5" />
+                <text id="sg-wan1" x="370" y="31" fill="#edf2f7" font-size="11.5" font-weight="700" text-anchor="middle">WAN — VMnet8 (NAT)</text>
+                <text id="sg-wan2" x="370" y="49" fill="#aebac8" font-size="10.5" text-anchor="middle">Yalnız paket güncelleme</text>
 
-                <rect x="12" y="146" width="163" height="92" rx="6" fill="#22272e" stroke="#e5534b" stroke-width="1.6" />
-                <text id="sg-opt1" x="93" y="167" fill="#e5534b" font-size="10.5" font-weight="700" text-anchor="middle">SİMÜLE WAN (VMnet4)</text>
-                <text x="93" y="187" fill="#cdd9e5" font-size="12.5" font-weight="700" text-anchor="middle">Kali-Test (Dış Ağ)</text>
-                <text x="93" y="205" fill="#8b949e" font-size="11.5" font-family="Consolas,monospace" text-anchor="middle">192.168.30.100</text>
-                <text x="93" y="224" fill="#8b949e" font-size="10" text-anchor="middle">DHCP Kapalı | Host İzole</text>
+                <rect x="12" y="146" width="163" height="92" rx="6" fill="#2f3844" stroke="#f0655d" stroke-width="1.6" />
+                <text id="sg-opt1" x="93" y="167" fill="#f0655d" font-size="10.5" font-weight="700" text-anchor="middle">SİMÜLE WAN (VMnet4)</text>
+                <text x="93" y="187" fill="#edf2f7" font-size="12.5" font-weight="700" text-anchor="middle">Kali-Test (Dış Ağ)</text>
+                <text x="93" y="205" fill="#aebac8" font-size="11.5" font-family="Consolas,monospace" text-anchor="middle">192.168.30.100</text>
+                <text x="93" y="224" fill="#aebac8" font-size="10" text-anchor="middle">DHCP Kapalı | Host İzole</text>
 
-                <rect id="sg-fw-box" x="262" y="142" width="216" height="100" rx="6" fill="#22272e" stroke="#57ab5a" stroke-width="2" />
-                <text id="sg-fw1" x="370" y="164" fill="#539bf5" font-size="10.5" font-weight="700" text-anchor="middle">GÜVENLİK DUVARI</text>
-                <text x="370" y="184" fill="#cdd9e5" font-size="13.5" font-weight="700" text-anchor="middle">pfSense CE 2.9.2</text>
-                <text x="370" y="203" fill="#8b949e" font-size="9.8" font-family="Consolas,monospace" text-anchor="middle">OPT1 .30.1 | LAN .10.1 | DMZ .20.1</text>
+                <rect id="sg-fw-box" x="262" y="142" width="216" height="100" rx="6" fill="#2f3844" stroke="#57ab5a" stroke-width="2" />
+                <text id="sg-fw1" x="370" y="164" fill="#58a6ff" font-size="10.5" font-weight="700" text-anchor="middle">GÜVENLİK DUVARI</text>
+                <text x="370" y="184" fill="#edf2f7" font-size="13.5" font-weight="700" text-anchor="middle">pfSense CE 2.9.2</text>
+                <text x="370" y="203" fill="#aebac8" font-size="9.8" font-family="Consolas,monospace" text-anchor="middle">OPT1 .30.1 | LAN .10.1 | DMZ .20.1</text>
                 <text id="sg-fw-status" x="370" y="225" fill="#57ab5a" font-size="11" font-weight="700" text-anchor="middle">Durum: Sertleştirilmiş</text>
 
-                <rect x="565" y="146" width="163" height="92" rx="6" fill="#22272e" stroke="#539bf5" stroke-width="1.6" />
-                <text id="sg-dmz1" x="646" y="167" fill="#539bf5" font-size="10.5" font-weight="700" text-anchor="middle">DMZ SUNUCU (VMnet3)</text>
-                <text x="646" y="187" fill="#cdd9e5" font-size="12.5" font-weight="700" text-anchor="middle">Ubuntu-DMZ 26.04</text>
-                <text x="646" y="205" fill="#8b949e" font-size="11.5" font-family="Consolas,monospace" text-anchor="middle">192.168.20.10</text>
+                <rect x="565" y="146" width="163" height="92" rx="6" fill="#2f3844" stroke="#58a6ff" stroke-width="1.6" />
+                <text id="sg-dmz1" x="646" y="167" fill="#58a6ff" font-size="10.5" font-weight="700" text-anchor="middle">DMZ SUNUCU (VMnet3)</text>
+                <text x="646" y="187" fill="#edf2f7" font-size="12.5" font-weight="700" text-anchor="middle">Ubuntu-DMZ 26.04</text>
+                <text x="646" y="205" fill="#aebac8" font-size="11.5" font-family="Consolas,monospace" text-anchor="middle">192.168.20.10</text>
                 <text id="sg-dmz-status" x="646" y="224" fill="#57ab5a" font-size="10.5" font-weight="600" text-anchor="middle">UFW Aktif | Lynis 71/100</text>
 
-                <rect x="95" y="308" width="225" height="68" rx="6" fill="#22272e" stroke="#57ab5a" stroke-width="1.6" />
+                <rect x="95" y="308" width="225" height="68" rx="6" fill="#2f3844" stroke="#57ab5a" stroke-width="1.6" />
                 <text id="sg-mint1" x="207" y="328" fill="#57ab5a" font-size="10.5" font-weight="700" text-anchor="middle">LAN — YETKİLİ YÖNETİM (VMnet2)</text>
-                <text x="207" y="346" fill="#cdd9e5" font-size="12" font-weight="700" text-anchor="middle">LinuxMint-Mgmt (192.168.10.10)</text>
-                <text id="sg-mint2" x="207" y="363" fill="#8b949e" font-size="10" text-anchor="middle">WebGUI 443 ve Ed25519 SSH tek yetkili</text>
+                <text x="207" y="346" fill="#edf2f7" font-size="12" font-weight="700" text-anchor="middle">LinuxMint-Mgmt (192.168.10.10)</text>
+                <text id="sg-mint2" x="207" y="363" fill="#aebac8" font-size="10" text-anchor="middle">WebGUI 443 ve Ed25519 SSH tek yetkili</text>
 
-                <rect x="420" y="308" width="225" height="68" rx="6" fill="#22272e" stroke="#c69026" stroke-width="1.6" />
-                <text id="sg-lank1" x="532" y="328" fill="#c69026" font-size="10.5" font-weight="700" text-anchor="middle">LAN — YETKİSİZ / TEST (VMnet2)</text>
-                <text x="532" y="346" fill="#cdd9e5" font-size="12" font-weight="700" text-anchor="middle">Kali-Test LAN (192.168.10.100)</text>
-                <text id="sg-lank2" x="532" y="363" fill="#8b949e" font-size="10" text-anchor="middle">İç ağ tarama, brute-force &amp; iperf3</text>
+                <rect x="420" y="308" width="225" height="68" rx="6" fill="#2f3844" stroke="#d4a036" stroke-width="1.6" />
+                <text id="sg-lank1" x="532" y="328" fill="#d4a036" font-size="10.5" font-weight="700" text-anchor="middle">LAN — YETKİSİZ / TEST (VMnet2)</text>
+                <text x="532" y="346" fill="#edf2f7" font-size="12" font-weight="700" text-anchor="middle">Kali-Test LAN (192.168.10.100)</text>
+                <text id="sg-lank2" x="532" y="363" fill="#aebac8" font-size="10" text-anchor="middle">İç ağ tarama, brute-force &amp; iperf3</text>
 
                 <circle id="pkt-dot" cx="-20" cy="-20" r="7" fill="#539bf5" stroke="#1c2128" stroke-width="2" />
                 <text id="drop-mark" x="-60" y="-40" fill="#e5534b" font-size="15" font-weight="800" text-anchor="middle">✕ DROP</text>
@@ -283,6 +285,11 @@
         <table><thead><tr id="rk-th"></tr></thead><tbody id="rk-tb"></tbody></table>
       </div>
     </section>
+
+    <!-- TAB 6: VMWARE WORKSTATION 4-VM DIGITAL TWIN -->
+    <section id="v-vmware" class="tab-view">
+      <div id="vmware-mount"></div>
+    </section>
   </main>
 
   <footer>
@@ -308,6 +315,7 @@
     </div>
   </div>
 
-  <script src="/js/app.js?v=3"></script>
+  <script src="/js/app.js?v=4"></script>
+  <script src="/js/vmware.js?v=4"></script>
 </body>
 </html>

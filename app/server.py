@@ -63,7 +63,7 @@ def make_handler(state: WorkbenchState):
             self.wfile.write(data)
 
         def _serve_static(self, url_path: str) -> None:
-            rel = "index.html" if url_path in ("/", "", "/tr", "/en") else url_path.lstrip("/")
+            rel = "index.html" if url_path in ("/", "", "/tr", "/en", "/vmware") else url_path.lstrip("/")
             target = (WEB_DIR / rel).resolve()
             if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
                 self._send_json({"error": "Not found"}, status=HTTPStatus.NOT_FOUND)

@@ -1,18 +1,18 @@
 :root {
-  --bg: #1c2128;
-  --paper: #22272e;
-  --subtle: #2d333b;
-  --border: #373e47;
-  --border-strong: #545d68;
-  --ink: #cdd9e5;
-  --muted: #8b949e;
-  --blue: #539bf5;
+  --bg: #262e38;
+  --paper: #2f3844;
+  --subtle: #394452;
+  --border: #485565;
+  --border-strong: #627286;
+  --ink: #edf2f7;
+  --muted: #aebac8;
+  --blue: #58a6ff;
   --green: #57ab5a;
-  --green-bg: rgba(87, 171, 90, 0.15);
-  --red: #e5534b;
-  --red-bg: rgba(229, 83, 75, 0.15);
-  --amber: #c69026;
-  --amber-bg: rgba(198, 144, 38, 0.16);
+  --green-bg: rgba(87, 171, 90, 0.17);
+  --red: #f0655d;
+  --red-bg: rgba(240, 101, 93, 0.16);
+  --amber: #d4a036;
+  --amber-bg: rgba(212, 160, 54, 0.18);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
@@ -190,7 +190,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 20px 20px 44px; }
 .box-head h2 { font-size: 15px; font-weight: 600; color: var(--ink); }
 .box-head small { color: var(--muted); font-size: 12px; }
 
-.schematic-wrap { background: #1c2128; border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+.schematic-wrap { background: #222933; border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
 svg { width: 100%; height: auto; display: block; }
 .wire { stroke: #545d68; stroke-width: 2; stroke-dasharray: 5 4; }
 .wire-pass { stroke: var(--green); stroke-width: 3.5; stroke-dasharray: none; }
@@ -381,7 +381,7 @@ details.custom-box summary { cursor: pointer; font-weight: 600; font-size: 13px;
   max-width: 100%;
   border-radius: 6px;
   border: 1px solid var(--border);
-  background: #1c2128;
+  background: #222933;
   cursor: zoom-in;
   transition: border-color 0.15s ease;
 }
@@ -401,7 +401,7 @@ figure img {
   height: auto;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #1c2128;
+  background: #222933;
   cursor: zoom-in;
   transition: border-color 0.15s ease;
 }

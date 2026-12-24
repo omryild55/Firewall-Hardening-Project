@@ -4,7 +4,7 @@ const TEXT = {
   tr: {
     title: "pfSense CE 2.9.2 & Ubuntu DMZ — Firewall Sertleştirme Laboratuvarı",
     desc: "İzole VMware ortamında toplanan gerçek kanıtları inceleyin, pfSense ve UFW kurallarını Python API üzerinden canlı test edin.",
-    tabs: ["Genel Bakış & Mimari", "Ağ Simülatörü", "Firewall & DMZ Kuralları", "Kanıt Gezgini (Canlı)", "Risk Matrisi (1–25)"],
+    tabs: ["Genel Bakış & Mimari", "Ağ Simülatörü", "Firewall & DMZ Kuralları", "Kanıt Gezgini (Canlı)", "Risk Matrisi (1–25)", "Sanal Lab (VMware 4 VM)"],
     ovCards: [
       ["Firewall Açık Port", "0 / 1000", "Dış 3→0 | Yetkisiz LAN 2→0"],
       ["1–25 Risk Puanı", "247 → 53", "-%78.5 azalma (0 Kritik, 0 Yüksek)"],
@@ -79,7 +79,7 @@ const TEXT = {
   en: {
     title: "pfSense CE 2.9.2 & Ubuntu DMZ — Firewall Hardening Workbench",
     desc: "Browse real VMware lab artifacts on disk and test pfSense + UFW firewall rules live against the Python simulation API.",
-    tabs: ["Overview & Architecture", "Network Simulator", "Hardening Rules", "Evidence Explorer (Live)", "Risk Matrix (1–25)"],
+    tabs: ["Overview & Architecture", "Network Simulator", "Hardening Rules", "Evidence Explorer (Live)", "Risk Matrix (1–25)", "Virtual Lab (VMware 4 VMs)"],
     ovCards: [
       ["Firewall Open Ports", "0 / 1000", "SimWAN 3→0 | Unauth LAN 2→0"],
       ["1–25 Risk Score", "247 → 53", "-78.5% reduction (0 Crit, 0 High)"],
@@ -482,6 +482,7 @@ function setLang(l) {
   renderStaticContent();
   renderRisk(riskFilter);
   setMode(mode);
+  if (window.renderVmwareLang) window.renderVmwareLang(lang);
 }
 
 function setMode(m) {
